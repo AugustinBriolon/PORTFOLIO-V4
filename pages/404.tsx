@@ -1,11 +1,10 @@
-import Section from "@/components/Section";
-import SEO from "@/components/SEO";
-import { TypePaths } from "@/data/types";
-import { fetchPaths } from "@/services/path.services";
-import NumberFlow from "@number-flow/react";
-import Link from "next/link";
-import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import SEO from '@/components/SEO';
+import { TypePaths } from '@/data/types';
+import { fetchPaths } from '@/services/path.services';
+import NumberFlow from '@number-flow/react';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useEffect, useState } from 'react';
 
 export default function Custom404(path: { paths: TypePaths[] }) {
   const router = useRouter();
@@ -19,7 +18,7 @@ export default function Custom404(path: { paths: TypePaths[] }) {
     if (countdown <= 0) {
       clearInterval(interval);
       setCountdown(0);
-      router.push("/");
+      router.push('/');
     }
 
     return () => clearInterval(interval);
@@ -33,22 +32,22 @@ export default function Custom404(path: { paths: TypePaths[] }) {
   return (
     <main>
       <SEO title="404 • Augustin Briolon • Portfolio Développeur Web Front-End 🚀" />
-      <Section className="gap-12">
+      <section className="gap-12">
         <h1 className="text-center text-pretty">Cette page n&apos;existe pas</h1>
         <div className="flex w-full flex-col items-center justify-between gap-16 md:flex-row">
           <div className="flex w-full flex-col items-center justify-center gap-4">
             <p className="text-center text-xl font-bold">Redirection vers la HOME dans</p>
             <NumberFlow
               className="project-lenght text-end text-5xl font-bold"
-              format={{ notation: "compact" }}
+              format={{ notation: 'compact' }}
               locales="fr-FR"
               value={countdown}
               transformTiming={{
                 duration: 700,
-                easing: "cubic-bezier(.17,.67,.14,.98)",
+                easing: 'cubic-bezier(.17,.67,.14,.98)',
               }}
             />
-            <p className="text-xl font-bold">{`seconde${countdown > 1 ? "s" : ""}`}</p>
+            <p className="text-xl font-bold">{`seconde${countdown > 1 ? 's' : ''}`}</p>
           </div>
           <div className="flex w-full items-center justify-center gap-2 md:flex-col">
             <div className="h-[2px] w-1/2 bg-black md:h-40 md:w-[2px] dark:bg-white"></div>
@@ -66,7 +65,7 @@ export default function Custom404(path: { paths: TypePaths[] }) {
             </Link>
           </div>
         </div>
-      </Section>
+      </section>
     </main>
   );
 }

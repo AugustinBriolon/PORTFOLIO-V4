@@ -1,4 +1,4 @@
-import { Image, Slug, TypedObject } from "sanity";
+import { Image, Slug, TypedObject } from 'sanity';
 
 export interface Posts {
   slug: {

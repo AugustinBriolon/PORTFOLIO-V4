@@ -1,3 +1,3 @@
-import { generateSitemap } from "../utils/sitemap";
+import { generateSitemap } from '../utils/sitemap';
 
 generateSitemap();

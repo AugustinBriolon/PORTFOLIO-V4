@@ -1,17 +1,18 @@
-import { ReactNode } from "react";
+import React from 'react';
 
-const Section = ({ children, className }: { children: ReactNode; className?: string }) => {
+export default function Section({
+  children,
+  title,
+  className,
+}: {
+  children: React.ReactNode;
+  title: string;
+  className?: string;
+}) {
   return (
-    <section
-      className={
-        className +
-        " " +
-        "mx-auto flex max-h-fit min-h-[90dvh] w-full flex-col items-center px-2 pb-4 text-black md:w-11/12 md:px-0 dark:text-white"
-      }
-    >
+    <div className={`px-x-double-default col-start-2 ml-45 flex flex-col ${className}`}>
+      <h2 className="mb-2 font-sans font-medium text-gray-500">{title}</h2>
       {children}
-    </section>
+    </div>
   );
-};
-
-export default Section;
+}

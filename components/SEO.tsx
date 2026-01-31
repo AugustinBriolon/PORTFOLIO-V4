@@ -1,10 +1,10 @@
-import Head from "next/head";
+import Head from 'next/head';
 
 const SEO = ({
-  title = "Augustin Briolon • Portfolio Développeur Web Front-End 🚀",
+  title = 'Augustin Briolon • Portfolio Développeur Web Front-End 🚀',
   description = "Portfolio d'Augustin Briolon. Développeur web de passion et spécialisé en front-end, je transforme vos idées en sites performants.",
-  image = "/ogimage.webp",
-  url = "https://august1.dev/",
+  image = '/ogimage.webp',
+  url = 'https://august1.dev/',
 }) => {
   return (
     <Head>

@@ -1,12 +1,13 @@
-import { client } from "@/sanity/lib/client";
-import fs from "fs";
-import path from "path";
+import { client } from '@/sanity/lib/client';
+import fs from 'fs';
+import { NextResponse } from 'next/server';
+import path from 'path';
 
 // Base URL for the website
-const baseUrl = "https://august1.dev/";
+const baseUrl = 'https://august1.dev/';
 
 // Document types in Sanity CMS to include in the sitemap
-const docTypes = ["projects", "playgrounds"];
+const docTypes = ['projects', 'playgrounds'];
 
 // Initialize Sanity client
 
@@ -15,14 +16,14 @@ export async function GET() {
   try {
     const data = await fetchDataFromSanity();
     const sitemapXml = createSitemapXml(data);
-    return new Response(sitemapXml, {
-      headers: { "Content-Type": "application/xml" },
+    return new NextResponse(sitemapXml, {
+      headers: { 'Content-Type': 'application/xml' },
     });
   } catch (error) {
     console.error(error);
-    return new Response("An error occurred while processing your request.", {
+    return new NextResponse('An error occurred while processing your request.', {
       status: 500,
-      headers: { "Content-Type": "text/plain" },
+      headers: { 'Content-Type': 'text/plain' },
     });
   }
 }
@@ -34,15 +35,15 @@ export async function generateSitemap() {
     const sitemapXml = createSitemapXml(data);
 
     // Ensure public directory exists
-    const publicDir = path.join(process.cwd(), "public");
+    const publicDir = path.join(process.cwd(), 'public');
     if (!fs.existsSync(publicDir)) {
       fs.mkdirSync(publicDir);
     }
 
     // Write sitemap to file
-    fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemapXml);
+    fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml);
   } catch (error) {
-    console.error("❌ Erreur lors de la génération du sitemap :", error);
+    console.error('❌ Erreur lors de la génération du sitemap :', error);
     process.exit(1);
   }
 }
@@ -71,7 +72,7 @@ const createSitemapXml = (sanityData: Array<{ slug: string; lastmod: string; typ
 
   // Add dynamic routes for projects only
   sanityData.forEach((doc) => {
-    if (doc.type === "projects" && doc.slug) {
+    if (doc.type === 'projects' && doc.slug) {
       sitemapXml += ` <url>\n`;
       sitemapXml += `  <loc>${baseUrl}projets/${doc.slug}</loc>\n`;
       if (doc.lastmod) {

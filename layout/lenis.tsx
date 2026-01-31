@@ -1,5 +1,5 @@
-import { ReactLenis } from "lenis/react";
-import { ReactNode } from "react";
+import { ReactLenis } from 'lenis/react';
+import { ReactNode } from 'react';
 
 function SmoothScrolling({ children }: { children: ReactNode }) {
   return (

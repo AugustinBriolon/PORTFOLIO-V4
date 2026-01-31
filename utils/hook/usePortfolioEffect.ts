@@ -1,6 +1,6 @@
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { useRef, useState } from "react";
+import { useGSAP } from '@gsap/react';
+import { gsap } from 'gsap';
+import { useRef, useState } from 'react';
 
 export const usePortfolioEffect = () => {
   const [isHovered, setIsHovered] = useState(false);
@@ -12,9 +12,9 @@ export const usePortfolioEffect = () => {
 
     gsap.set(mediaContainerRef.current, { yPercent: 0 });
 
-    yToRef.current = gsap.quickTo(mediaContainerRef.current, "y", {
+    yToRef.current = gsap.quickTo(mediaContainerRef.current, 'y', {
       duration: 0.5,
-      ease: "power4",
+      ease: 'power4',
     });
   }, []);
 
@@ -29,21 +29,21 @@ export const usePortfolioEffect = () => {
   const createMediaElement = (imageSrc: string) => {
     if (!mediaContainerRef.current) return;
 
-    const mediaWrapper = document.createElement("div");
-    mediaWrapper.className = "absolute inset-0 overflow-hidden";
-    mediaWrapper.style.transform = "translate(0, -100%)";
+    const mediaWrapper = document.createElement('div');
+    mediaWrapper.className = 'absolute inset-0 overflow-hidden';
+    mediaWrapper.style.transform = 'translate(0, -100%)';
 
     // Créer un conteneur pour l'image Next.js
-    const imageContainer = document.createElement("div");
-    imageContainer.className = "w-full h-full relative";
-    imageContainer.style.transform = "translate(0, 90%)";
+    const imageContainer = document.createElement('div');
+    imageContainer.className = 'w-full h-full relative';
+    imageContainer.style.transform = 'translate(0, 90%)';
 
     // Créer l'élément image avec les attributs nécessaires
-    const image = document.createElement("img");
+    const image = document.createElement('img');
     image.src = imageSrc;
-    image.className = "w-full h-full object-cover absolute inset-0";
-    image.loading = "eager";
-    image.decoding = "async";
+    image.className = 'w-full h-full object-cover absolute inset-0';
+    image.loading = 'eager';
+    image.decoding = 'async';
 
     imageContainer.appendChild(image);
     mediaWrapper.appendChild(imageContainer);
@@ -52,7 +52,7 @@ export const usePortfolioEffect = () => {
     gsap.to([mediaWrapper, imageContainer], {
       y: 0,
       duration: 0.6,
-      ease: "expo.inOut",
+      ease: 'expo.inOut',
     });
 
     // Cleanup old elements

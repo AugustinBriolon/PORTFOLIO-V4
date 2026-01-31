@@ -1,4 +1,4 @@
-import { client } from "@/sanity/lib/client";
+import { client } from '@/sanity/lib/client';
 
 export const fetchProjects = async () => {
   const query = `
@@ -6,11 +6,8 @@ export const fetchProjects = async () => {
       title,
       slug,
       mainImage,
-      description,
       publishedAt,
-      "types": types[]->{
-        title,
-      },
+      websiteUrl,
     }`;
 
   const projects = await client.fetch(query);
