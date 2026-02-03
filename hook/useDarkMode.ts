@@ -1,16 +1,6 @@
-import { ReactNode, createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 
-type AppContextType = {
-  isDarkMode: boolean;
-  toggleDarkMode: () => void;
-};
-
-const AppContext = createContext<AppContextType>({
-  isDarkMode: false,
-  toggleDarkMode: () => {},
-});
-
-export const AppProvider = ({ children }: { children: ReactNode }) => {
+const useDarkModeHook = () => {
   const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
   const [isInitialized, setIsInitialized] = useState<boolean>(false);
   useEffect(() => {
@@ -23,7 +13,6 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         setIsDarkMode(prefersDark);
         localStorage.setItem('isDarkMode', prefersDark.toString());
       }
-
       setIsInitialized(true);
     }
   }, []);
@@ -40,25 +29,10 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [isDarkMode, isInitialized]);
 
-  const toggleDarkMode = () => {
-    setIsDarkMode((prev) => !prev);
+  return {
+    isDarkMode,
+    toggleDarkMode: () => setIsDarkMode((prev) => !prev),
   };
-
-  const contextValue = useMemo(
-    () => ({
-      isDarkMode,
-      toggleDarkMode,
-    }),
-    [isDarkMode],
-  );
-
-  return <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>;
 };
 
-export const useAppContext = (): AppContextType => {
-  const context = useContext(AppContext);
-  if (context === undefined) {
-    throw new Error('useAppContext must be used within an AppProvider');
-  }
-  return context;
-};
+export default useDarkModeHook;

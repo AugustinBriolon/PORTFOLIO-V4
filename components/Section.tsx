@@ -3,16 +3,23 @@ import React from 'react';
 export default function Section({
   children,
   title,
+  number,
   className,
 }: {
   children: React.ReactNode;
   title: string;
+  number?: number;
   className?: string;
 }) {
   return (
-    <div className={`px-x-double-default col-start-2 ml-45 flex flex-col ${className}`}>
-      <h2 className="mb-2 font-sans font-medium text-gray-500">{title}</h2>
-      {children}
+    <div className={`text-default grid-cols-section col-start-2 grid w-full ${className}`}>
+      <div className="pl-x-default col-start-2 flex flex-col pr-1">
+        <h2 className="text-default mb-2 font-sans font-medium text-gray-500">
+          {title}
+          {number && <sup className="ml-1">{number}</sup>}
+        </h2>
+        {children}
+      </div>
     </div>
   );
 }

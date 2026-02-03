@@ -1,7 +1,6 @@
 import Layout from '@/layout/default';
-import SmoothScrolling from '@/layout/lenis';
+import { AppProvider } from '@/providers/root';
 import '@/styles/globals.css';
-import { AppProvider } from '@/utils/contexts';
 import type { AppProps } from 'next/app';
 import { usePathname } from 'next/navigation';
 
@@ -15,9 +14,7 @@ function App({ Component, pageProps }: AppProps) {
       ) : (
         <AppProvider>
           <Layout>
-            <SmoothScrolling>
-              <Component {...pageProps} />
-            </SmoothScrolling>
+            <Component {...pageProps} />
           </Layout>
         </AppProvider>
       )}

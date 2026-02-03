@@ -1,4 +1,4 @@
-import { Image, Slug, TypedObject } from 'sanity';
+import { Image, Slug } from 'sanity';
 
 export interface Posts {
   slug: {
@@ -7,20 +7,12 @@ export interface Posts {
   title: string;
 }
 
-export type TypeProject = {
+export type Project = {
   title: string;
   slug: Slug;
   publishedAt: string;
   websiteUrl: string;
-  repoUrl: string;
-  description: string;
-  story: TypedObject[];
   mainImage: Image;
-  video: TypeProjectVideo;
-  authors: TypeAuthor[];
-  types: TypeTypes[];
-  language: TypeLanguage[];
-  testimonial: TypeTestimonial[];
 };
 
 export type TypePaths = {
