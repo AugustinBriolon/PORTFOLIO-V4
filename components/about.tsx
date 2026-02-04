@@ -1,4 +1,4 @@
-import Section from './section';
+import Section from '@/components/section';
 
 export default function About() {
   return (
