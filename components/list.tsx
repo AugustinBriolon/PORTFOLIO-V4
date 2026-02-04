@@ -1,11 +1,11 @@
 import { Project } from '@/data/types';
 import { urlFor } from '@/sanity/lib/image';
 import Image from 'next/image';
-import Section from './section';
+import Container from './container';
 
 export default function List({ items, title }: { items: Project[]; title: string }) {
   return (
-    <Section number={items.length} title={title}>
+    <Container number={items.length} title={title}>
       <ul className="group/list flex w-fit flex-col">
         {items.map((item) => (
           <a
@@ -34,6 +34,6 @@ export default function List({ items, title }: { items: Project[]; title: string
           </a>
         ))}
       </ul>
-    </Section>
+    </Container>
   );
 }
