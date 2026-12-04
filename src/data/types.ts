@@ -5,7 +5,6 @@ export type AppLinks = {
   landing?: string;
   webApp?: string;
   appStore?: string;
-  testFlight?: string;
 };
 
 export type AppKind = 'app' | 'saas';

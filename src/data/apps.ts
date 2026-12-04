@@ -25,7 +25,8 @@ export const APPS: App[] = [
     status: 'live',
     links: {
       landing: 'https://sharpit.app',
-      testFlight: 'https://testflight.apple.com/join/wgkSyMNr',
+      webApp: 'https://web.sharpit.app',
+      appStore: 'https://apps.apple.com/app/sharpit/id6815704395',
     },
   },
   {

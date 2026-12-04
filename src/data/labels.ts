@@ -7,5 +7,4 @@ export const LINK_LABELS: Record<keyof AppLinks, string> = {
   landing: 'Landing',
   webApp: 'Web app',
   appStore: 'App Store',
-  testFlight: 'TestFlight',
 };
