@@ -4,9 +4,10 @@ export default function About() {
   return (
     <Container title="about">
       <p className="text-default max-w-md font-medium">
-        I’m a French creative front-end developer focused on crafting refined digital experiences. I
-        design and build websites from scratch where strong visual direction meets precise motion
-        and clean implementation, with an obsession for detail, performance, and feel.
+        I’m a French software engineer. By day I work on a product team, by night I build my own
+        apps and share the journey on X, one post a day. Before that, I spent years crafting
+        creative websites where strong visual direction meets precise motion. Some of them are
+        below.
       </p>
     </Container>
   );

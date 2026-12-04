@@ -1,8 +1,8 @@
 import Head from 'next/head';
 
 const SEO = ({
-  title = 'Augustin Briolon • Portfolio Développeur Web Front-End 🚀',
-  description = "Portfolio d'Augustin Briolon. Développeur web de passion et spécialisé en front-end, je transforme vos idées en sites performants.",
+  title = 'Augustin Briolon • Software engineer building in public',
+  description = 'Software engineer building his own apps in public, with years of creative web development behind him.',
   image = '/ogimage.webp',
   url = 'https://august1.dev/',
 }) => {
@@ -19,16 +19,16 @@ const SEO = ({
       <meta content="yes" name="apple-mobile-web-app-capable" />
       <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style" />
       <meta content={description} name="description" />
-      <meta content="augustin, briolon, portfolio, développeur, web, front-end" name="keyword" />
+      <meta
+        content="augustin briolon, software engineer, build in public, creative developer"
+        name="keyword"
+      />
       <meta content="notranslate" name="google" />
 
       {/* OGTAGS */}
-      <meta
-        content="Augustin Briolon - Portfolio Développeur Web Front-End"
-        property="og:site_name"
-      />
+      <meta content="Augustin Briolon" property="og:site_name" />
       <meta content={title} property="og:title" />
-      <meta content="fr_FR" property="og:locale" />
+      <meta content="en_US" property="og:locale" />
       <meta content={description} property="og:description" />
       <meta content={image} property="og:image" />
       <meta content={url} property="og:url" />
@@ -37,10 +37,7 @@ const SEO = ({
       {/* TWITTER CARDS  */}
       <meta content="summary_large_image" property="twitter:card" />
       <meta content="@AugustinBriolon" property="twitter:creator" />
-      <meta
-        content="Augustin Briolon - Portfolio Développeur Web Front-End"
-        property="twitter:title"
-      />
+      <meta content="Augustin Briolon" property="twitter:title" />
       <meta content={description} property="twitter:description" />
       <meta content={image} property="twitter:image" />
       <meta content={url} property="twitter:url" />

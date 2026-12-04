@@ -1,4 +1,4 @@
-import { PresentationIcon, ProjectsIcon } from '@sanity/icons';
+import { PresentationIcon, ProjectsIcon, RocketIcon } from '@sanity/icons';
 import { orderableDocumentListDeskItem } from '@sanity/orderable-document-list';
 import type { StructureResolver } from 'sanity/structure';
 
@@ -13,6 +13,13 @@ export const structure: StructureResolver = (S, context) =>
       S.documentTypeListItem('language').title('Language'),
       S.documentTypeListItem('testimonial').title('Testimonials'),
       S.divider(),
+      orderableDocumentListDeskItem({
+        type: 'apps',
+        title: 'App',
+        icon: RocketIcon,
+        S,
+        context,
+      }),
       orderableDocumentListDeskItem({
         type: 'projects',
         title: 'Project',

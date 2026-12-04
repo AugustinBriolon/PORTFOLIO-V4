@@ -44,3 +44,16 @@ export type TypeProjectVideo = {
   mp4Url: string;
   webmUrl: string;
 };
+
+export type AppStatus = 'live' | 'beta' | 'building';
+
+export type App = {
+  title: string;
+  slug: Slug;
+  tagline?: string;
+  status: AppStatus;
+  platform?: string;
+  publishedAt?: string;
+  websiteUrl?: string;
+  mainImage?: Image;
+};
