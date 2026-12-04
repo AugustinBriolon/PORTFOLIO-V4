@@ -9,7 +9,11 @@ export const APPS: App[] = [
     tags: ['Streaming', 'iOS', 'tvOS'],
     description: 'Your streaming library on Apple TV and iPhone.',
     status: 'live',
-    // TODO: links (no public landing or App Store URL found yet)
+    links: {
+      // Not a landing: the web portal where a profile is managed.
+      webApp: 'https://plaid-tv.pages.dev',
+      appStore: 'https://apps.apple.com/app/plaid/id6834354595',
+    },
   },
   {
     title: 'Sharpit',
