@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
+/* A phone on its side: wide but too short to stack an image above text. */
+@custom-variant short-wide (@media (height < 30rem) and (width >= 36rem));
 
 :root {
   /* SPACINGS */
@@ -25,6 +27,13 @@
 
 .dark {
   --color-muted: #9a9a9a;
+}
+
+/* Phones are read from closer but on a narrower measure: 13px is too small there. */
+@media (width < 48rem) {
+  :root {
+    --text-default: 15px;
+  }
 }
 
 @theme inline {

@@ -20,18 +20,22 @@ const tags = [KIND_LABELS[app.kind], ...app.tags];
 const titleId = `app-dialog-title-${app.slug}`;
 ---
 
-<dialog aria-labelledby={titleId} class="app-dialog text-default" data-app-dialog={app.slug}>
+<dialog
+  aria-labelledby={titleId}
+  class="app-dialog text-default short-wide:open:flex"
+  data-app-dialog={app.slug}
+>
   {image && (
     <Image
       alt={`${app.title} preview`}
-      class="h-auto w-full"
+      class="h-auto w-full short-wide:w-1/2 short-wide:self-start"
       data-app-image
       sizes="(min-width: 48rem) 40em, 100vw"
       src={image}
       widths={[640, 1200]}
     />
   )}
-  <div class="flex flex-col gap-y-[1em] p-5">
+  <div class="flex min-w-0 flex-col gap-y-[1em] p-5 short-wide:flex-1">
     <div class="flex items-baseline justify-between gap-x-4">
       <h3 class="font-semibold uppercase" id={titleId}>
         {app.title}

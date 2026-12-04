@@ -14,15 +14,17 @@ const { image, alt } = Astro.props;
   Shown beside the row on hover: a hairline, then the preview.
   The image stays rendered (only transparent) so it is already loaded when the pointer arrives;
   on touch screens, where it can never show, it is not rendered and so never fetched.
+  Sizes are in em so the preview keeps its proportion to the fluid text. Below md there is no
+  room beside the list, so the whole thing is off.
 -->
-<div class="pointer-events-none absolute top-1/2 -right-3/4 flex -translate-y-1/2 items-center justify-start gap-4">
-  <div class="h-px w-20 bg-black opacity-0 group-hover:opacity-100 dark:bg-white"></div>
+<div class="pointer-events-none absolute top-1/2 -right-3/4 flex -translate-y-1/2 items-center justify-start gap-[1.2em] max-md:hidden">
+  <div class="h-px w-[6em] bg-black opacity-0 group-hover:opacity-100 dark:bg-white"></div>
   <Image
     alt={alt}
-    class="h-auto w-50 object-cover opacity-0 group-hover:opacity-100 [@media(hover:none)]:hidden"
+    class="h-auto w-[15em] object-cover opacity-0 group-hover:opacity-100 [@media(hover:none)]:hidden"
     data-preview
-    densities={[1, 2]}
+    sizes="(min-width: 1920px) 300px, 200px"
     src={image}
-    width={200}
+    widths={[200, 400, 600]}
   />
 </div>

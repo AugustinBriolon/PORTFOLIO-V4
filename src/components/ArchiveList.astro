@@ -20,13 +20,13 @@ const { items, title } = Astro.props;
       return (
         <li>
           <a
-            class="group relative w-fit max-w-md cursor-pointer py-[3px] text-left text-black group-hover/list:text-muted hover:text-black dark:text-white dark:group-hover/list:text-muted dark:hover:text-white block"
+            class="group relative w-fit cursor-pointer py-[3px] text-left text-black group-hover/list:text-muted hover:text-black dark:text-white dark:group-hover/list:text-muted dark:hover:text-white block"
             href={item.url}
             rel="noopener noreferrer"
             target="_blank"
           >
             <SideLabel>{new Date(item.publishedAt).getFullYear()}</SideLabel>
-            <h3 class="w-75 font-semibold uppercase">{item.title}</h3>
+            <h3 class="font-semibold md:w-[23em] uppercase">{item.title}</h3>
             {image && <Preview alt={`${item.title} preview`} image={image} />}
           </a>
         </li>

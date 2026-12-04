@@ -23,12 +23,12 @@ const { items, title } = Astro.props;
         <li>
           <button
             aria-haspopup="dialog"
-            class="group relative w-fit max-w-md cursor-pointer py-[3px] text-left text-black group-hover/list:text-muted hover:text-black dark:text-white dark:group-hover/list:text-muted dark:hover:text-white block"
+            class="group relative w-fit cursor-pointer py-[3px] text-left text-black group-hover/list:text-muted hover:text-black dark:text-white dark:group-hover/list:text-muted dark:hover:text-white block"
             data-app-open={item.slug}
             type="button"
           >
             <SideLabel>{KIND_LABELS[item.kind]}</SideLabel>
-            <span class="block w-75 font-semibold uppercase">{item.title}</span>
+            <span class="block font-semibold md:w-[23em] uppercase">{item.title}</span>
             {image && <Preview alt="" image={image} />}
           </button>
           <AppDialog app={item} image={image} />
