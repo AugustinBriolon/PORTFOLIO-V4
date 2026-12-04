@@ -1,10 +1,16 @@
+/** False without the API, or when the visitor asked for reduced motion. */
+export function canViewTransition(): boolean {
+  return (
+    Boolean(document.startViewTransition) && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 /**
  * Runs a DOM update inside a view transition, and resolves once it has finished.
- * Without the API, or when the visitor asked for reduced motion, the update is simply instant.
+ * When a view transition cannot run, the update is simply instant.
  */
 export function runViewTransition(update: () => void): Promise<void> {
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!document.startViewTransition || reducedMotion) {
+  if (!canViewTransition()) {
     update();
     return Promise.resolve();
   }

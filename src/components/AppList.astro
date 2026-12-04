@@ -40,9 +40,12 @@ const KIND_LABELS: Record<AppKind, string> = { app: 'App', saas: 'SaaS' };
 </Container>
 
 <script>
-  import { runViewTransition } from '@/utils/view-transition';
+  import { canViewTransition, runViewTransition } from '@/utils/view-transition';
 
   const MAX_DECODE_WAIT_MS = 300;
+  const PREVIEW_FADE_OUT_MS = 150;
+
+  const root = document.documentElement;
 
   const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -62,8 +65,9 @@ const KIND_LABELS: Record<AppKind, string> = { app: 'App', saas: 'SaaS' };
 
     /** Puts the shared name on the row or on the dialog, whichever is about to be on screen. */
     const shareWith = (side: 'row' | 'dialog') => {
-      // The row's preview only exists on screen while the row is hovered.
-      share(rowImage, side === 'row' && trigger.matches(':hover'));
+      // The row's preview only exists on screen while the row is hovered, or held for a return.
+      const rowImageIsShown = trigger.matches(':hover') || 'returning' in trigger.dataset;
+      share(rowImage, side === 'row' && rowImageIsShown);
       share(dialogImage, side === 'dialog');
     };
 
@@ -72,7 +76,9 @@ const KIND_LABELS: Record<AppKind, string> = { app: 'App', saas: 'SaaS' };
     trigger.addEventListener('pointerenter', preload, { once: true });
     trigger.addEventListener('focus', preload, { once: true });
 
-    const open = async () => {
+    const open = async (event: MouseEvent) => {
+      // A click with no pointer behind it came from the keyboard: answer it at once.
+      if (event.detail === 0) return dialog.showModal();
       preload();
       // A decoded image means the morph never lands on an empty box. Capped, so a slow
       // network delays the dialog by a beat at most instead of making the click feel dead.
@@ -84,20 +90,33 @@ const KIND_LABELS: Record<AppKind, string> = { app: 'App', saas: 'SaaS' };
       });
     };
 
+    /** Lets go of a preview that was only held to give the image somewhere to return to. */
+    const releaseRowImage = () => {
+      delete trigger.dataset.returning;
+      share(rowImage, false);
+      if (trigger.matches(':hover')) return;
+      const easing = getComputedStyle(root).getPropertyValue('--ease-out');
+      rowImage?.animate({ opacity: [1, 0] }, { duration: PREVIEW_FADE_OUT_MS, easing });
+    };
+
     const close = () => {
+      const returns = canViewTransition();
+      root.toggleAttribute('data-dialog-closing', true);
       runViewTransition(() => {
         dialog.close();
+        // Exit the way it came in: the image goes back beside its row, even with the pointer
+        // elsewhere, and the preview is held there until it has landed.
+        if (returns) trigger.dataset.returning = '';
         shareWith('row');
+      }).then(() => {
+        root.removeAttribute('data-dialog-closing');
+        releaseRowImage();
       });
     };
 
     trigger.addEventListener('click', open);
     dialog.querySelector('[data-app-close]')!.addEventListener('click', close);
-    // Escape closes through the same path, so it leaves the way it came in.
-    dialog.addEventListener('cancel', (event) => {
-      event.preventDefault();
-      close();
-    });
+    // Escape is left to the browser: a keyboard action closes at once, with no animation.
     // A click on the dialog element itself is a click on its backdrop.
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) close();
