@@ -20,11 +20,7 @@
 
   /* MOTION */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-
-  /* LISTS: text column, then the preview stage beside it */
-  --list-width: 32em;
-  --stage-gap: 4em;
-  --stage-width: 24em;
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .dark {
@@ -76,76 +72,65 @@
   transition: none !important;
 }
 
-/* STATUS DOT: shape carries the state, so it reads without colour. */
-.status-dot {
-  box-sizing: border-box;
-  flex: none;
-  width: 0.5em;
-  height: 0.5em;
-  border: 1px solid currentColor;
-  border-radius: 50%;
+/* APP DIALOG */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
-.status-dot[data-status='live'] {
-  background: currentColor;
+.app-dialog {
+  width: min(40em, calc(100vw - 40px));
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: 1px solid color-mix(in oklch, currentColor 15%, transparent);
+  background: var(--color-white);
+  color: var(--color-black);
+  view-transition-name: app-dialog;
 }
 
-.status-dot[data-status='beta'] {
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+.dark .app-dialog {
+  background: var(--color-black);
+  color: var(--color-white);
 }
 
-/* ROWS: hovering one row quiets its siblings. */
-.row {
-  transition: opacity 150ms ease;
+.app-dialog::backdrop {
+  background: oklch(0 0 0 / 0.5);
 }
 
-@media (hover: hover) {
-  .rows:hover .row:not(:hover) {
-    opacity: 0.45;
-  }
+/* VIEW TRANSITIONS
+   The page behind cross-fades (that is the backdrop arriving), the dialog scales in from 0.96,
+   and the hovered preview travels to become the dialog image. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: var(--ease-out);
 }
 
-/* PREVIEWS
-   Touch and narrow screens: app previews sit inline above their row, archive previews are hidden.
-   Wide screens with a pointer: one stage beside the list shows the row being pointed at. */
-.preview {
-  display: none;
-  outline: 1px solid oklch(0 0 0 / 0.1);
-  outline-offset: -1px;
+::view-transition-new(app-dialog) {
+  animation: dialog-in 250ms var(--ease-out) both;
 }
 
-.dark .preview {
-  outline-color: oklch(1 0 0 / 0.1);
+::view-transition-old(app-dialog) {
+  animation: dialog-out 150ms var(--ease-out) both;
 }
 
-.rows[data-inline-previews] .preview {
-  display: block;
-  width: 100%;
-  margin-bottom: 0.8em;
+::view-transition-group(app-image) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-in-out);
 }
 
-@media (width >= 64rem) and (hover: hover) {
-  .rows {
-    position: relative;
-  }
-
-  .rows .preview,
-  .rows[data-inline-previews] .preview {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: calc(var(--list-width) + var(--stage-gap));
-    width: var(--stage-width);
-    margin: 0;
+@keyframes dialog-in {
+  from {
+    transform: scale(0.96);
     opacity: 0;
-    pointer-events: none;
-    transition: opacity 150ms var(--ease-out);
   }
+}
 
-  .rows .row:hover .preview,
-  .rows .row:focus-within .preview,
-  .rows[data-inline-previews]:not(:hover, :focus-within) .row:first-child .preview {
-    opacity: 1;
+@keyframes dialog-out {
+  to {
+    transform: scale(0.96);
+    opacity: 0;
   }
 }
 

@@ -1,0 +1,68 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { App, AppLinks } from '@/data/types';
+
+interface Props {
+  app: App;
+  image?: ImageMetadata;
+}
+
+const { app, image } = Astro.props;
+
+const LINK_LABELS: Record<keyof AppLinks, string> = {
+  landing: 'Landing',
+  webApp: 'Web app',
+  appStore: 'App Store',
+};
+
+const links = (Object.keys(LINK_LABELS) as (keyof AppLinks)[])
+  .filter((key) => app.links?.[key])
+  .map((key) => ({ label: LINK_LABELS[key], url: app.links![key]! }));
+
+const titleId = `app-dialog-title-${app.slug}`;
+---
+
+<dialog aria-labelledby={titleId} class="app-dialog text-default" data-app-dialog={app.slug}>
+  {image && (
+    <Image
+      alt={`${app.title} preview`}
+      class="h-auto w-full"
+      data-app-image
+      sizes="(min-width: 48rem) 40em, 100vw"
+      src={image}
+      widths={[640, 1200]}
+    />
+  )}
+  <div class="flex flex-col gap-y-[1em] p-5">
+    <div class="flex items-baseline justify-between gap-x-4">
+      <h3 class="font-semibold uppercase" id={titleId}>
+        {app.title}
+      </h3>
+      <p class="text-muted font-mono">
+        {app.status}
+        {app.platform && ` · ${app.platform}`}
+      </p>
+    </div>
+    <p class="leading-normal font-medium text-pretty">{app.description ?? app.tagline}</p>
+    <div class="flex items-baseline justify-between gap-x-4">
+      <ul class="flex flex-wrap gap-x-[1.5em] font-medium">
+        {links.map((link) => (
+          <li>
+            <a
+              class="underline underline-offset-4"
+              href={link.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <button class="text-muted cursor-pointer font-mono" data-app-close type="button">
+        close
+      </button>
+    </div>
+  </div>
+</dialog>

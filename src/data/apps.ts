@@ -8,27 +8,27 @@ export const APPS: App[] = [
     tagline: 'Your streaming library on Apple TV and iPhone.',
     status: 'live',
     platform: 'iOS · tvOS',
-    // TODO: App Store link
+    // TODO: description, links: { landing, webApp, appStore }
   },
   {
     title: 'Sharpit',
     slug: 'sharpit',
     tagline: 'A training companion that tells runners what to do today.',
-    status: 'building',
+    status: 'live',
     platform: 'iOS',
   },
   {
     title: 'Cityfil',
     slug: 'cityfil',
     // TODO: tagline
-    status: 'building',
+    status: 'live',
     platform: 'iOS',
   },
   {
     title: 'Yony',
     slug: 'yony',
     tagline: 'SEO articles planned, written and published for you.',
-    status: 'beta',
+    status: 'live',
     platform: 'Web',
   },
 ];

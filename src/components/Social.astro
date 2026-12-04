@@ -28,10 +28,15 @@ const clocks = [
   </div>
   <div class="md:pl-x-default flex flex-col md:col-start-2">
     <h2 class="text-muted mb-[0.6em] font-medium">social</h2>
-    <ul class="rows flex w-fit flex-col">
+    <ul class="group/list flex w-fit flex-col">
       {social.map((item) => (
         <li>
-          <a class="font-medium" href={item.url} rel="noopener noreferrer" target="_blank">
+          <a
+            class="group-hover/list:text-muted font-medium text-black hover:text-black dark:text-white dark:group-hover/list:text-muted dark:hover:text-white"
+            href={item.url}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
             {item.name}
           </a>
         </li>

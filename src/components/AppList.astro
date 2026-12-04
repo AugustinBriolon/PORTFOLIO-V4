@@ -1,8 +1,10 @@
 ---
 import { previewFor } from '@/data/previews';
 import type { App } from '@/data/types';
+import AppDialog from './AppDialog.astro';
 import Container from './Container.astro';
 import Preview from './Preview.astro';
+import SideLabel from './SideLabel.astro';
 
 interface Props {
   items: App[];
@@ -13,30 +15,90 @@ const { items, title } = Astro.props;
 ---
 
 <Container number={items.length} revealIndex={2} title={title}>
-  <ul class="rows w-full max-w-(--list-width)" data-inline-previews>
+  <ul class="group/list flex w-fit flex-col">
     {items.map((item) => {
       const image = previewFor('apps', item.slug);
-      // An app without a public page yet is shown, but is not a link to nowhere.
-      const Row = item.url ? 'a' : 'div';
-      const link = item.url ? { href: item.url, rel: 'noopener noreferrer', target: '_blank' } : {};
       return (
-        <li class="row border-t border-current/15 last:border-b">
-          <Row class="block py-[0.8em]" {...link}>
-            {image && <Preview alt={`${item.title} preview`} image={image} />}
-            <div class="flex items-baseline justify-between gap-x-4">
-              <h3 class="font-semibold tracking-[0.02em] uppercase">{item.title}</h3>
-              <span class="text-muted flex items-center gap-x-[0.6em] font-mono">
-                <i class="status-dot text-black dark:text-white" data-status={item.status} />
-                {item.status}
-              </span>
-            </div>
-            <div class="text-muted flex items-baseline justify-between gap-x-4">
-              <p class="font-medium text-pretty">{item.tagline}</p>
-              {item.platform && <span class="shrink-0 font-mono">{item.platform}</span>}
-            </div>
-          </Row>
+        <li>
+          <button
+            aria-haspopup="dialog"
+            class="group relative w-fit max-w-md cursor-pointer text-left text-black group-hover/list:text-muted hover:text-black dark:text-white dark:group-hover/list:text-muted dark:hover:text-white flex flex-col"
+            data-app-open={item.slug}
+            type="button"
+          >
+            <SideLabel>{item.status}</SideLabel>
+            <span class="flex items-baseline gap-x-2">
+              <span class="font-semibold uppercase md:w-75">{item.title}</span>
+              {item.platform && <span class="text-muted shrink-0 font-mono">{item.platform}</span>}
+            </span>
+            {item.tagline && <span class="text-muted font-medium">{item.tagline}</span>}
+            {image && <Preview alt="" image={image} />}
+          </button>
+          <AppDialog app={item} image={image} />
         </li>
       );
     })}
   </ul>
 </Container>
+
+<script>
+  import { runViewTransition } from '@/utils/view-transition';
+
+  const IMAGE_NAME = 'app-image';
+  const MAX_DECODE_WAIT_MS = 300;
+
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  /** Hands the shared transition name to one image, so the browser morphs it into the next. */
+  const nameImage = (image: HTMLElement | null | undefined, named: boolean) =>
+    image?.style.setProperty('view-transition-name', named ? IMAGE_NAME : 'none');
+
+  for (const trigger of document.querySelectorAll<HTMLElement>('[data-app-open]')) {
+    const dialog = document.querySelector<HTMLDialogElement>(
+      `[data-app-dialog="${trigger.dataset.appOpen}"]`,
+    )!;
+    const preview = trigger.querySelector<HTMLElement>('[data-preview]');
+    const picture = dialog.querySelector<HTMLImageElement>('[data-app-image]');
+
+    // Only a preview that is on screen (hovered) can travel; elsewhere the dialog just scales in.
+    const previewIsShown = () => trigger.matches(':hover');
+
+    // Closed dialogs are not rendered, so their image is fetched on first intent instead.
+    const preload = () => picture?.setAttribute('loading', 'eager');
+    trigger.addEventListener('pointerenter', preload, { once: true });
+    trigger.addEventListener('focus', preload, { once: true });
+
+    const open = async () => {
+      preload();
+      // A decoded image means the morph never lands on an empty box. Capped, so a slow
+      // network delays the dialog by a beat at most instead of making the click feel dead.
+      await Promise.race([picture?.decode().catch(() => {}), wait(MAX_DECODE_WAIT_MS)]);
+      nameImage(preview, previewIsShown());
+      runViewTransition(() => {
+        nameImage(preview, false);
+        nameImage(picture, true);
+        dialog.showModal();
+      });
+    };
+
+    const close = () => {
+      runViewTransition(() => {
+        dialog.close();
+        nameImage(picture, false);
+        nameImage(preview, previewIsShown());
+      }).then(() => nameImage(preview, false));
+    };
+
+    trigger.addEventListener('click', open);
+    dialog.querySelector('[data-app-close]')!.addEventListener('click', close);
+    // Escape closes through the same path, so it leaves the way it came in.
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      close();
+    });
+    // A click on the dialog element itself is a click on its backdrop.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
+  }
+</script>

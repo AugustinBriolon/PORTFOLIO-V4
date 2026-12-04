@@ -1,12 +1,21 @@
 export type AppStatus = 'live' | 'beta' | 'building';
 
+/** Where an app can be reached. A link that is not set is simply not shown. */
+export type AppLinks = {
+  landing?: string;
+  webApp?: string;
+  appStore?: string;
+};
+
 export type App = {
   title: string;
   slug: string;
   tagline?: string;
+  /** A few sentences shown in the app's modal. Falls back to the tagline. */
+  description?: string;
   status: AppStatus;
   platform?: string;
-  url?: string;
+  links?: AppLinks;
 };
 
 export type ArchiveItem = {

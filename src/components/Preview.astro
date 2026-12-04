@@ -10,10 +10,19 @@ interface Props {
 const { image, alt } = Astro.props;
 ---
 
-<Image
-  alt={alt}
-  class="preview h-auto"
-  sizes="(min-width: 64rem) 24em, 100vw"
-  src={image}
-  widths={[360, 720, 1080]}
-/>
+<!--
+  Shown beside the row on hover: a hairline, then the preview.
+  The image stays rendered (only transparent) so it is already loaded when the pointer arrives;
+  on touch screens, where it can never show, it is not rendered and so never fetched.
+-->
+<div class="pointer-events-none absolute top-1/2 -right-3/4 flex -translate-y-1/2 items-center justify-start gap-4">
+  <div class="h-px w-20 bg-black opacity-0 group-hover:opacity-100 dark:bg-white"></div>
+  <Image
+    alt={alt}
+    class="h-auto w-50 object-cover opacity-0 group-hover:opacity-100 [@media(hover:none)]:hidden"
+    data-preview
+    densities={[1, 2]}
+    src={image}
+    width={200}
+  />
+</div>
