@@ -32,7 +32,7 @@ export default function AppList({ items, title }: { items: App[]; title: string 
                   <Image
                     alt={`${item.title} preview`}
                     className="hidden h-auto w-50 object-cover group-hover:block"
-                    height={675}
+                    height={900}
                     src={item.image}
                     width={1200}
                   />

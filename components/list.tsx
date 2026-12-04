@@ -26,7 +26,7 @@ export default function List({ items, title }: { items: ArchiveItem[]; title: st
                 <Image
                   alt={`${item.title} preview`}
                   className="hidden h-auto w-50 object-cover group-hover:block"
-                  height={675}
+                  height={900}
                   loading="eager"
                   src={item.image}
                   width={1200}
