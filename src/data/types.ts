@@ -7,9 +7,12 @@ export type AppLinks = {
   appStore?: string;
 };
 
+export type AppKind = 'app' | 'saas';
+
 export type App = {
   title: string;
   slug: string;
+  kind: AppKind;
   tagline?: string;
   /** A few sentences shown in the app's modal. Falls back to the tagline. */
   description?: string;

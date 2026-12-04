@@ -5,6 +5,7 @@ export const APPS: App[] = [
   {
     title: 'Plaid',
     slug: 'plaid',
+    kind: 'app',
     tagline: 'Your streaming library on Apple TV and iPhone.',
     status: 'live',
     platform: 'iOS · tvOS',
@@ -13,6 +14,7 @@ export const APPS: App[] = [
   {
     title: 'Sharpit',
     slug: 'sharpit',
+    kind: 'app',
     tagline: 'A training companion that tells runners what to do today.',
     status: 'live',
     platform: 'iOS',
@@ -20,6 +22,7 @@ export const APPS: App[] = [
   {
     title: 'Cityfil',
     slug: 'cityfil',
+    kind: 'app',
     // TODO: tagline
     status: 'live',
     platform: 'iOS',
@@ -27,6 +30,7 @@ export const APPS: App[] = [
   {
     title: 'Yony',
     slug: 'yony',
+    kind: 'saas',
     tagline: 'SEO articles planned, written and published for you.',
     status: 'live',
     platform: 'Web',

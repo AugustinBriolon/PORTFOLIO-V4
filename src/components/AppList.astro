@@ -1,6 +1,6 @@
 ---
 import { previewFor } from '@/data/previews';
-import type { App } from '@/data/types';
+import type { App, AppKind } from '@/data/types';
 import AppDialog from './AppDialog.astro';
 import Container from './Container.astro';
 import Preview from './Preview.astro';
@@ -12,6 +12,8 @@ interface Props {
 }
 
 const { items, title } = Astro.props;
+
+const KIND_LABELS: Record<AppKind, string> = { app: 'App', saas: 'SaaS' };
 ---
 
 <Container number={items.length} revealIndex={2} title={title}>
@@ -22,16 +24,12 @@ const { items, title } = Astro.props;
         <li>
           <button
             aria-haspopup="dialog"
-            class="group relative w-fit max-w-md cursor-pointer text-left text-black group-hover/list:text-muted hover:text-black dark:text-white dark:group-hover/list:text-muted dark:hover:text-white flex flex-col"
+            class="group relative w-fit max-w-md cursor-pointer text-left text-black group-hover/list:text-muted hover:text-black dark:text-white dark:group-hover/list:text-muted dark:hover:text-white block"
             data-app-open={item.slug}
             type="button"
           >
-            <SideLabel>{item.status}</SideLabel>
-            <span class="flex items-baseline gap-x-2">
-              <span class="font-semibold uppercase md:w-75">{item.title}</span>
-              {item.platform && <span class="text-muted shrink-0 font-mono">{item.platform}</span>}
-            </span>
-            {item.tagline && <span class="text-muted font-medium">{item.tagline}</span>}
+            <SideLabel>{KIND_LABELS[item.kind]}</SideLabel>
+            <span class="block w-75 font-semibold uppercase">{item.title}</span>
             {image && <Preview alt="" image={image} />}
           </button>
           <AppDialog app={item} image={image} />
@@ -44,27 +42,33 @@ const { items, title } = Astro.props;
 <script>
   import { runViewTransition } from '@/utils/view-transition';
 
-  const IMAGE_NAME = 'app-image';
   const MAX_DECODE_WAIT_MS = 300;
 
   const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  /** Hands the shared transition name to one image, so the browser morphs it into the next. */
-  const nameImage = (image: HTMLElement | null | undefined, named: boolean) =>
-    image?.style.setProperty('view-transition-name', named ? IMAGE_NAME : 'none');
+  const IMAGE_NAME = 'app-image';
+
+  /** Gives an image the shared transition name (or takes it away): the two images that hold it
+   *  on either side of a view transition are morphed into one another. */
+  const share = (image: HTMLElement | null | undefined, shared: boolean) =>
+    image?.style.setProperty('view-transition-name', shared ? IMAGE_NAME : 'none');
 
   for (const trigger of document.querySelectorAll<HTMLElement>('[data-app-open]')) {
     const dialog = document.querySelector<HTMLDialogElement>(
       `[data-app-dialog="${trigger.dataset.appOpen}"]`,
     )!;
-    const preview = trigger.querySelector<HTMLElement>('[data-preview]');
-    const picture = dialog.querySelector<HTMLImageElement>('[data-app-image]');
+    const rowImage = trigger.querySelector<HTMLElement>('[data-preview]');
+    const dialogImage = dialog.querySelector<HTMLImageElement>('[data-app-image]');
 
-    // Only a preview that is on screen (hovered) can travel; elsewhere the dialog just scales in.
-    const previewIsShown = () => trigger.matches(':hover');
+    /** Puts the shared name on the row or on the dialog, whichever is about to be on screen. */
+    const shareWith = (side: 'row' | 'dialog') => {
+      // The row's preview only exists on screen while the row is hovered.
+      share(rowImage, side === 'row' && trigger.matches(':hover'));
+      share(dialogImage, side === 'dialog');
+    };
 
     // Closed dialogs are not rendered, so their image is fetched on first intent instead.
-    const preload = () => picture?.setAttribute('loading', 'eager');
+    const preload = () => dialogImage?.setAttribute('loading', 'eager');
     trigger.addEventListener('pointerenter', preload, { once: true });
     trigger.addEventListener('focus', preload, { once: true });
 
@@ -72,11 +76,10 @@ const { items, title } = Astro.props;
       preload();
       // A decoded image means the morph never lands on an empty box. Capped, so a slow
       // network delays the dialog by a beat at most instead of making the click feel dead.
-      await Promise.race([picture?.decode().catch(() => {}), wait(MAX_DECODE_WAIT_MS)]);
-      nameImage(preview, previewIsShown());
+      await Promise.race([dialogImage?.decode().catch(() => {}), wait(MAX_DECODE_WAIT_MS)]);
+      shareWith('row');
       runViewTransition(() => {
-        nameImage(preview, false);
-        nameImage(picture, true);
+        shareWith('dialog');
         dialog.showModal();
       });
     };
@@ -84,9 +87,8 @@ const { items, title } = Astro.props;
     const close = () => {
       runViewTransition(() => {
         dialog.close();
-        nameImage(picture, false);
-        nameImage(preview, previewIsShown());
-      }).then(() => nameImage(preview, false));
+        shareWith('row');
+      });
     };
 
     trigger.addEventListener('click', open);
