@@ -13,19 +13,22 @@ const clocks = [
 ];
 ---
 
-<div class="text-default grid-cols-section col-start-2 grid w-full gap-y-12">
-  <div class="pl-x-default text-default col-start-2 row-start-2 flex flex-col justify-end font-mono tabular-nums md:col-start-1 md:row-start-1 md:pl-0">
+<footer
+  class="text-default md:grid-cols-section reveal grid w-full gap-y-12"
+  style="--reveal-index: 4"
+>
+  <div class="row-start-2 flex flex-col justify-end font-mono tabular-nums md:row-start-1">
     {clocks.map((clock) => (
       <div class="flex flex-nowrap items-baseline gap-x-2" data-clock={clock.zone}>
         <span class="font-medium">{clock.label}</span>
         <span data-clock-time>--:--:--</span>
-        <span class="text-[8px] text-gray-500" data-clock-gmt />
+        <span class="text-muted text-[0.7em]" data-clock-gmt />
       </div>
     ))}
   </div>
-  <div class="pl-x-default col-start-2 flex flex-col pr-1">
-    <h2 class="text-default mb-2 font-sans font-medium text-gray-500">social</h2>
-    <ul class="flex w-fit flex-col">
+  <div class="md:pl-x-default flex flex-col md:col-start-2">
+    <h2 class="text-muted mb-[0.6em] font-medium">social</h2>
+    <ul class="rows flex w-fit flex-col">
       {social.map((item) => (
         <li>
           <a class="font-medium" href={item.url} rel="noopener noreferrer" target="_blank">
@@ -35,7 +38,7 @@ const clocks = [
       ))}
     </ul>
   </div>
-</div>
+</footer>
 
 <script>
   import { formatTimeWithGMT } from '@/utils/clock';

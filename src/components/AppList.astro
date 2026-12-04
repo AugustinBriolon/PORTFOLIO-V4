@@ -12,28 +12,29 @@ interface Props {
 const { items, title } = Astro.props;
 ---
 
-<Container number={items.length} title={title}>
-  <ul class="group/list flex w-fit flex-col">
+<Container number={items.length} revealIndex={2} title={title}>
+  <ul class="rows w-full max-w-(--list-width)" data-inline-previews>
     {items.map((item) => {
       const image = previewFor('apps', item.slug);
+      // An app without a public page yet is shown, but is not a link to nowhere.
+      const Row = item.url ? 'a' : 'div';
+      const link = item.url ? { href: item.url, rel: 'noopener noreferrer', target: '_blank' } : {};
       return (
-        <li>
-          <a
-            class="group relative flex w-fit max-w-md flex-col text-black group-hover/list:text-gray-500 hover:text-black dark:text-white dark:group-hover/list:text-gray-500 dark:hover:text-white"
-            href={item.url ?? '#'}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <div class="flex items-baseline gap-x-2">
-              <h3 class="text-default w-75 font-semibold uppercase">{item.title}</h3>
-              <span class="text-default font-mono text-gray-500">
+        <li class="row border-t border-current/15 last:border-b">
+          <Row class="block py-[0.8em]" {...link}>
+            {image && <Preview alt={`${item.title} preview`} image={image} />}
+            <div class="flex items-baseline justify-between gap-x-4">
+              <h3 class="font-semibold tracking-[0.02em] uppercase">{item.title}</h3>
+              <span class="text-muted flex items-center gap-x-[0.6em] font-mono">
+                <i class="status-dot text-black dark:text-white" data-status={item.status} />
                 {item.status}
-                {item.platform && ` · ${item.platform}`}
               </span>
             </div>
-            {item.tagline && <p class="text-default font-medium text-gray-500">{item.tagline}</p>}
-            {image && <Preview alt={`${item.title} preview`} image={image} />}
-          </a>
+            <div class="text-muted flex items-baseline justify-between gap-x-4">
+              <p class="font-medium text-pretty">{item.tagline}</p>
+              {item.platform && <span class="shrink-0 font-mono">{item.platform}</span>}
+            </div>
+          </Row>
         </li>
       );
     })}

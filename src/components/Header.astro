@@ -1,15 +1,30 @@
-<div class="grid-cols-header col-span-3 grid w-full">
+<header class="md:grid-cols-header reveal grid w-full grid-cols-[1fr_30px] items-baseline">
   <h1 class="text-default font-bold">Augustin Briolon</h1>
-  <p class="pl-x-default text-default font-medium">Software engineer, building in public</p>
-  <div
-    class="col-start-3 ml-auto h-4 w-4 cursor-pointer rounded-full bg-black transition-transform duration-500 hover:scale-90 dark:bg-white"
+  <p class="md:pl-x-default text-default font-medium max-md:row-start-2">
+    Software engineer, building in public
+  </p>
+  <button
+    aria-label="Dark theme"
+    class="relative col-start-2 row-start-1 ml-auto md:col-start-3 size-4 cursor-pointer self-center rounded-full bg-black transition-[scale] duration-150 ease-out before:absolute before:-inset-3.5 active:scale-[0.96] dark:bg-white"
     data-theme-toggle
-  ></div>
-</div>
+    type="button"
+  ></button>
+</header>
 
 <script>
-  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-    const dark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('isDarkMode', String(dark));
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
+  const root = document.documentElement;
+
+  const sync = () => toggle.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+
+  toggle.addEventListener('click', () => {
+    root.toggleAttribute('data-no-transitions', true);
+    localStorage.setItem('isDarkMode', String(root.classList.toggle('dark')));
+    sync();
+    // Flush styles so the swap lands without transitions, then let them run again.
+    void root.offsetHeight;
+    requestAnimationFrame(() => root.removeAttribute('data-no-transitions'));
   });
+
+  sync();
 </script>

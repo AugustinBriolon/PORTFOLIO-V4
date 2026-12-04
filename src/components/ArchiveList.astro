@@ -10,25 +10,30 @@ interface Props {
 }
 
 const { items, title } = Astro.props;
+
+const yearOf = (item: ArchiveItem) => new Date(item.publishedAt).getFullYear();
 ---
 
-<Container number={items.length} title={title}>
-  <ul class="group/list flex w-fit flex-col">
-    {items.map((item) => {
+<Container number={items.length} revealIndex={3} title={title}>
+  <ul class="rows w-full max-w-(--list-width)">
+    {items.map((item, index) => {
       const image = previewFor('work', item.slug);
+      const year = yearOf(item);
+      // Ledger style: a year is printed once, on the first row that belongs to it.
+      const startsYear = index === 0 || yearOf(items[index - 1]) !== year;
       return (
-        <li>
+        <li class="row">
           <a
-            class="group relative block w-fit max-w-md text-black group-hover/list:text-gray-500 hover:text-black dark:text-white dark:group-hover/list:text-gray-500 dark:hover:text-white"
-            href={item.url ?? '#'}
+            class="flex items-baseline justify-between gap-x-4"
+            href={item.url}
             rel="noopener noreferrer"
             target="_blank"
           >
-            <p class="text-default absolute top-0 -left-3 hidden -translate-x-full font-medium uppercase group-hover:block">
-              {new Date(item.publishedAt).getFullYear()}
-            </p>
-            <h3 class="text-default w-75 font-semibold uppercase">{item.title}</h3>
             {image && <Preview alt={`${item.title} preview`} image={image} />}
+            <h3 class="font-semibold tracking-[0.02em] uppercase">{item.title}</h3>
+            <span class="text-muted font-mono tabular-nums">
+              {startsYear ? year : <span class="sr-only">{year}</span>}
+            </span>
           </a>
         </li>
       );

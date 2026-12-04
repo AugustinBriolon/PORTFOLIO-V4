@@ -10,13 +10,10 @@ interface Props {
 const { image, alt } = Astro.props;
 ---
 
-<div class="absolute top-1/2 -right-3/4 flex -translate-y-1/2 items-center justify-start gap-4">
-  <div class="h-px w-20 bg-black opacity-0 group-hover:opacity-100 dark:bg-white"></div>
-  <Image
-    alt={alt}
-    class="hidden h-auto w-50 object-cover group-hover:block"
-    src={image}
-    width={400}
-    densities={[1, 2]}
-  />
-</div>
+<Image
+  alt={alt}
+  class="preview h-auto"
+  sizes="(min-width: 64rem) 24em, 100vw"
+  src={image}
+  widths={[360, 720, 1080]}
+/>

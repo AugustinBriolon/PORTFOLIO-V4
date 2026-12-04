@@ -2,17 +2,21 @@
 interface Props {
   title: string;
   number?: number;
+  revealIndex: number;
 }
 
-const { title, number } = Astro.props;
+const { title, number, revealIndex } = Astro.props;
 ---
 
-<div class="text-default grid-cols-section col-start-2 grid w-full">
-  <div class="pl-x-default col-start-2 flex flex-col pr-1">
-    <h2 class="text-default mb-2 font-sans font-medium text-gray-500">
+<section
+  class="text-default md:grid-cols-section reveal grid w-full"
+  style={`--reveal-index: ${revealIndex}`}
+>
+  <div class="md:pl-x-default flex flex-col md:col-start-2">
+    <h2 class="text-muted mb-[0.6em] font-medium">
       {title}
-      {number && <sup class="ml-1">{number}</sup>}
+      {number && <sup class="ml-1 font-mono tabular-nums">{number}</sup>}
     </h2>
     <slot />
   </div>
-</div>
+</section>
