@@ -5,6 +5,7 @@ export type AppLinks = {
   landing?: string;
   webApp?: string;
   appStore?: string;
+  testFlight?: string;
 };
 
 export type AppKind = 'app' | 'saas';
@@ -13,11 +14,11 @@ export type App = {
   title: string;
   slug: string;
   kind: AppKind;
-  tagline?: string;
-  /** A few sentences shown in the app's modal. Falls back to the tagline. */
-  description?: string;
+  /** Categories and platforms, shown as tags in the app's modal. */
+  tags: string[];
+  /** A sentence or two shown in the app's modal. */
+  description: string;
   status: AppStatus;
-  platform?: string;
   links?: AppLinks;
 };
 

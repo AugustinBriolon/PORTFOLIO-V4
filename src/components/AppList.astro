@@ -1,6 +1,7 @@
 ---
 import { previewFor } from '@/data/previews';
-import type { App, AppKind } from '@/data/types';
+import type { App } from '@/data/types';
+import { KIND_LABELS } from '@/data/labels';
 import AppDialog from './AppDialog.astro';
 import Container from './Container.astro';
 import Preview from './Preview.astro';
@@ -12,8 +13,6 @@ interface Props {
 }
 
 const { items, title } = Astro.props;
-
-const KIND_LABELS: Record<AppKind, string> = { app: 'App', saas: 'SaaS' };
 ---
 
 <Container number={items.length} revealIndex={2} title={title}>
@@ -40,10 +39,9 @@ const KIND_LABELS: Record<AppKind, string> = { app: 'App', saas: 'SaaS' };
 </Container>
 
 <script>
-  import { canViewTransition, runViewTransition } from '@/utils/view-transition';
+  import { runViewTransition } from '@/utils/view-transition';
 
   const MAX_DECODE_WAIT_MS = 300;
-  const PREVIEW_FADE_OUT_MS = 150;
 
   const root = document.documentElement;
 
@@ -63,14 +61,6 @@ const KIND_LABELS: Record<AppKind, string> = { app: 'App', saas: 'SaaS' };
     const rowImage = trigger.querySelector<HTMLElement>('[data-preview]');
     const dialogImage = dialog.querySelector<HTMLImageElement>('[data-app-image]');
 
-    /** Puts the shared name on the row or on the dialog, whichever is about to be on screen. */
-    const shareWith = (side: 'row' | 'dialog') => {
-      // The row's preview only exists on screen while the row is hovered, or held for a return.
-      const rowImageIsShown = trigger.matches(':hover') || 'returning' in trigger.dataset;
-      share(rowImage, side === 'row' && rowImageIsShown);
-      share(dialogImage, side === 'dialog');
-    };
-
     // Closed dialogs are not rendered, so their image is fetched on first intent instead.
     const preload = () => dialogImage?.setAttribute('loading', 'eager');
     trigger.addEventListener('pointerenter', preload, { once: true });
@@ -83,35 +73,24 @@ const KIND_LABELS: Record<AppKind, string> = { app: 'App', saas: 'SaaS' };
       // A decoded image means the morph never lands on an empty box. Capped, so a slow
       // network delays the dialog by a beat at most instead of making the click feel dead.
       await Promise.race([dialogImage?.decode().catch(() => {}), wait(MAX_DECODE_WAIT_MS)]);
-      shareWith('row');
+      // The row's preview only exists on screen while the row is hovered.
+      share(rowImage, trigger.matches(':hover'));
       runViewTransition(() => {
-        shareWith('dialog');
+        share(rowImage, false);
+        share(dialogImage, true);
         dialog.showModal();
       });
     };
 
-    /** Lets go of a preview that was only held to give the image somewhere to return to. */
-    const releaseRowImage = () => {
-      delete trigger.dataset.returning;
-      share(rowImage, false);
-      if (trigger.matches(':hover')) return;
-      const easing = getComputedStyle(root).getPropertyValue('--ease-out');
-      rowImage?.animate({ opacity: [1, 0] }, { duration: PREVIEW_FADE_OUT_MS, easing });
-    };
-
+    // The image does not travel back: its place beside the row only exists on hover, so it
+    // leaves with the dialog instead.
     const close = () => {
-      const returns = canViewTransition();
+      // Un-named before the snapshot, so the image is part of the dialog that scales away.
+      share(dialogImage, false);
       root.toggleAttribute('data-dialog-closing', true);
-      runViewTransition(() => {
-        dialog.close();
-        // Exit the way it came in: the image goes back beside its row, even with the pointer
-        // elsewhere, and the preview is held there until it has landed.
-        if (returns) trigger.dataset.returning = '';
-        shareWith('row');
-      }).then(() => {
-        root.removeAttribute('data-dialog-closing');
-        releaseRowImage();
-      });
+      runViewTransition(() => dialog.close()).then(() =>
+        root.removeAttribute('data-dialog-closing'),
+      );
     };
 
     trigger.addEventListener('click', open);

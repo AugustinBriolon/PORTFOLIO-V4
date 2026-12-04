@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import { KIND_LABELS, LINK_LABELS } from '@/data/labels';
 import type { App, AppLinks } from '@/data/types';
 
 interface Props {
@@ -10,15 +11,11 @@ interface Props {
 
 const { app, image } = Astro.props;
 
-const LINK_LABELS: Record<keyof AppLinks, string> = {
-  landing: 'Landing',
-  webApp: 'Web app',
-  appStore: 'App Store',
-};
-
 const links = (Object.keys(LINK_LABELS) as (keyof AppLinks)[])
   .filter((key) => app.links?.[key])
   .map((key) => ({ label: LINK_LABELS[key], url: app.links![key]! }));
+
+const tags = [KIND_LABELS[app.kind], ...app.tags];
 
 const titleId = `app-dialog-title-${app.slug}`;
 ---
@@ -39,12 +36,16 @@ const titleId = `app-dialog-title-${app.slug}`;
       <h3 class="font-semibold uppercase" id={titleId}>
         {app.title}
       </h3>
-      <p class="text-muted font-mono">
-        {app.status}
-        {app.platform && ` · ${app.platform}`}
-      </p>
+      <p class="text-muted font-mono">{app.status}</p>
     </div>
-    <p class="leading-normal font-medium text-pretty">{app.description ?? app.tagline}</p>
+    <ul aria-label="Tags" class="flex flex-wrap gap-[0.5em]">
+      {tags.map((tag) => (
+        <li class="text-muted px-[0.6em] py-[0.15em] font-mono outline -outline-offset-1 outline-current/25">
+          {tag}
+        </li>
+      ))}
+    </ul>
+    <p class="leading-normal font-medium text-pretty">{app.description}</p>
     <div class="flex items-baseline justify-between gap-x-4">
       <ul class="flex flex-wrap gap-x-[1.5em] font-medium">
         {links.map((link) => (

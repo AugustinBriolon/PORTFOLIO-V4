@@ -6,33 +6,49 @@ export const APPS: App[] = [
     title: 'Plaid',
     slug: 'plaid',
     kind: 'app',
-    tagline: 'Your streaming library on Apple TV and iPhone.',
+    tags: ['Streaming', 'iOS', 'tvOS'],
+    description: 'Your streaming library on Apple TV and iPhone.',
     status: 'live',
-    platform: 'iOS · tvOS',
-    // TODO: description, links: { landing, webApp, appStore }
+    // TODO: links (no public landing or App Store URL found yet)
   },
   {
     title: 'Sharpit',
     slug: 'sharpit',
     kind: 'app',
-    tagline: 'A training companion that tells runners what to do today.',
+    tags: ['Running', 'Coaching', 'iOS'],
+    description:
+      'An endurance coach that builds your week towards your race, re-reads it every morning and adjusts it with you, reasons included.',
     status: 'live',
-    platform: 'iOS',
+    links: {
+      landing: 'https://sharpit.app',
+      testFlight: 'https://testflight.apple.com/join/wgkSyMNr',
+    },
   },
   {
     title: 'Cityfil',
     slug: 'cityfil',
     kind: 'app',
-    // TODO: tagline
+    tags: ['Running', 'Maps', 'Strava', 'iOS'],
+    description:
+      "Connect Strava and Cityfil shows how much of each city you've already run, then plans a route through the streets you haven't.",
     status: 'live',
-    platform: 'iOS',
+    links: {
+      landing: 'https://cityfil.run',
+      webApp: 'https://app.cityfil.run',
+      appStore: 'https://apps.apple.com/app/id6819734478',
+    },
   },
   {
     title: 'Yony',
     slug: 'yony',
     kind: 'saas',
-    tagline: 'SEO articles planned, written and published for you.',
+    tags: ['SEO', 'Content', 'Web'],
+    description:
+      'Yony writes your articles, publishes them on your blog and measures what they bring back: clicks from Google and citations from AI assistants.',
     status: 'live',
-    platform: 'Web',
+    links: {
+      landing: 'https://yony.app',
+      webApp: 'https://app.yony.app',
+    },
   },
 ];
