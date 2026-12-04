@@ -3,17 +3,28 @@ export interface TimeWithGMT {
   gmtStr: string;
 }
 
+// Building a formatter is the costly part and the clocks tick every second: build each one once.
+const formatters = new Map<string | undefined, Intl.DateTimeFormat>();
+
+function formatterFor(timeZone?: string): Intl.DateTimeFormat {
+  let formatter = formatters.get(timeZone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+      timeZoneName: 'shortOffset',
+    });
+    formatters.set(timeZone, formatter);
+  }
+  return formatter;
+}
+
+/** Formats a time for a zone, or for the visitor's own zone when none is given. */
 export function formatTimeWithGMT(date: Date, timeZone?: string): TimeWithGMT {
-  const opts: Intl.DateTimeFormatOptions = {
-    timeZone: timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-    timeZoneName: 'shortOffset',
-  };
-  const formatter = new Intl.DateTimeFormat('en-GB', opts);
-  const parts = formatter.formatToParts(date);
+  const parts = formatterFor(timeZone).formatToParts(date);
   let time = '';
   let gmtStr = '';
   for (const p of parts) {

@@ -1,11 +1,5 @@
 ---
-const social = [
-  { name: 'contact@august1.dev', url: 'mailto:contact@august1.dev' },
-  { name: 'X', url: 'https://x.com/AugustinBriolon' },
-  { name: 'GitHub', url: 'https://github.com/AugustinBriolon' },
-  { name: 'Awwwards', url: 'https://www.awwwards.com/AugustinBriolon/' },
-  { name: 'Instagram', url: 'https://instagram.com/augustin.briolon.dev/' },
-];
+import { SOCIAL } from '@/data/social';
 
 const clocks = [
   { label: 'AGT', zone: 'Europe/Paris' },
@@ -29,10 +23,10 @@ const clocks = [
   <div class="md:pl-x-default flex flex-col md:col-start-2">
     <h2 class="text-muted mb-[0.6em] font-medium">social</h2>
     <ul class="group/list flex w-fit flex-col">
-      {social.map((item) => (
+      {SOCIAL.map((item) => (
         <li>
           <a
-            class="group-hover/list:text-muted font-medium text-black hover:text-black dark:text-white dark:group-hover/list:text-muted dark:hover:text-white"
+            class="group-hover/list:text-muted block py-[3px] font-medium text-black hover:text-black dark:text-white dark:group-hover/list:text-muted dark:hover:text-white"
             href={item.url}
             rel="noopener noreferrer"
             target="_blank"
