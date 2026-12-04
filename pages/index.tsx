@@ -18,15 +18,18 @@ export default function Home({
   projects: Project[];
   playgrounds: Project[];
 }) {
+  const archive = [...projects, ...playgrounds].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+  );
+
   return (
     <main className="flex min-h-dvh flex-col justify-between gap-y-12 p-5">
       <SEO />
       <div className="flex flex-col gap-y-12">
         <Header />
         <About />
-        <AppList items={apps} title="building now" />
-        <List items={projects} title="selected works" />
-        <List items={playgrounds} title="playgrounds" />
+        <AppList items={apps} title="currently working on" />
+        <List items={archive} title="archive" />
       </div>
       <Social />
     </main>
