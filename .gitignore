@@ -13,9 +13,10 @@
 # testing
 /coverage
 
-# next.js
+# astro
+/dist/
+/.astro/
 /.next/
-/out/
 
 # production
 /build
@@ -38,6 +39,8 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 certificates
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/

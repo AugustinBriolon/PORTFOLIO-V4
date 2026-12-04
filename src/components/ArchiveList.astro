@@ -1,0 +1,37 @@
+---
+import { previewFor } from '@/data/previews';
+import type { ArchiveItem } from '@/data/types';
+import Container from './Container.astro';
+import Preview from './Preview.astro';
+
+interface Props {
+  items: ArchiveItem[];
+  title: string;
+}
+
+const { items, title } = Astro.props;
+---
+
+<Container number={items.length} title={title}>
+  <ul class="group/list flex w-fit flex-col">
+    {items.map((item) => {
+      const image = previewFor('work', item.slug);
+      return (
+        <li>
+          <a
+            class="group relative block w-fit max-w-md text-black group-hover/list:text-gray-500 hover:text-black dark:text-white dark:group-hover/list:text-gray-500 dark:hover:text-white"
+            href={item.url ?? '#'}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <p class="text-default absolute top-0 -left-3 hidden -translate-x-full font-medium uppercase group-hover:block">
+              {new Date(item.publishedAt).getFullYear()}
+            </p>
+            <h3 class="text-default w-75 font-semibold uppercase">{item.title}</h3>
+            {image && <Preview alt={`${item.title} preview`} image={image} />}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</Container>

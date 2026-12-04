@@ -1,0 +1,7 @@
+dist
+.astro
+.next
+.vercel
+.yarn
+graft
+yarn.lock

@@ -1,0 +1,57 @@
+---
+const social = [
+  { name: 'contact@august1.dev', url: 'mailto:contact@august1.dev' },
+  { name: 'X', url: 'https://x.com/AugustinBriolon' },
+  { name: 'GitHub', url: 'https://github.com/AugustinBriolon' },
+  { name: 'Awwwards', url: 'https://www.awwwards.com/AugustinBriolon/' },
+  { name: 'Instagram', url: 'https://instagram.com/augustin.briolon.dev/' },
+];
+
+const clocks = [
+  { label: 'AGT', zone: 'Europe/Paris' },
+  { label: 'YOU', zone: '' },
+];
+---
+
+<div class="text-default grid-cols-section col-start-2 grid w-full gap-y-12">
+  <div class="pl-x-default text-default col-start-2 row-start-2 flex flex-col justify-end font-mono tabular-nums md:col-start-1 md:row-start-1 md:pl-0">
+    {clocks.map((clock) => (
+      <div class="flex flex-nowrap items-baseline gap-x-2" data-clock={clock.zone}>
+        <span class="font-medium">{clock.label}</span>
+        <span data-clock-time>--:--:--</span>
+        <span class="text-[8px] text-gray-500" data-clock-gmt />
+      </div>
+    ))}
+  </div>
+  <div class="pl-x-default col-start-2 flex flex-col pr-1">
+    <h2 class="text-default mb-2 font-sans font-medium text-gray-500">social</h2>
+    <ul class="flex w-fit flex-col">
+      {social.map((item) => (
+        <li>
+          <a class="font-medium" href={item.url} rel="noopener noreferrer" target="_blank">
+            {item.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script>
+  import { formatTimeWithGMT } from '@/utils/clock';
+
+  // The page is static, so the time is only known in the browser.
+  const clocks = document.querySelectorAll<HTMLElement>('[data-clock]');
+
+  const tick = () => {
+    const now = new Date();
+    for (const clock of clocks) {
+      const { time, gmtStr } = formatTimeWithGMT(now, clock.dataset.clock || undefined);
+      clock.querySelector('[data-clock-time]')!.textContent = time;
+      clock.querySelector('[data-clock-gmt]')!.textContent = gmtStr;
+    }
+  };
+
+  tick();
+  setInterval(tick, 1000);
+</script>

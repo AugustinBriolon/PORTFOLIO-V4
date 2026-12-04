@@ -1,0 +1,41 @@
+---
+import { previewFor } from '@/data/previews';
+import type { App } from '@/data/types';
+import Container from './Container.astro';
+import Preview from './Preview.astro';
+
+interface Props {
+  items: App[];
+  title: string;
+}
+
+const { items, title } = Astro.props;
+---
+
+<Container number={items.length} title={title}>
+  <ul class="group/list flex w-fit flex-col">
+    {items.map((item) => {
+      const image = previewFor('apps', item.slug);
+      return (
+        <li>
+          <a
+            class="group relative flex w-fit max-w-md flex-col text-black group-hover/list:text-gray-500 hover:text-black dark:text-white dark:group-hover/list:text-gray-500 dark:hover:text-white"
+            href={item.url ?? '#'}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <div class="flex items-baseline gap-x-2">
+              <h3 class="text-default w-75 font-semibold uppercase">{item.title}</h3>
+              <span class="text-default font-mono text-gray-500">
+                {item.status}
+                {item.platform && ` · ${item.platform}`}
+              </span>
+            </div>
+            {item.tagline && <p class="text-default font-medium text-gray-500">{item.tagline}</p>}
+            {image && <Preview alt={`${item.title} preview`} image={image} />}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</Container>
