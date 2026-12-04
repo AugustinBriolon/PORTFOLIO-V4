@@ -15,7 +15,7 @@ const links = (Object.keys(LINK_LABELS) as (keyof AppLinks)[])
   .filter((key) => app.links?.[key])
   .map((key) => ({ label: LINK_LABELS[key], url: app.links![key]! }));
 
-const tags = [KIND_LABELS[app.kind], ...app.tags];
+const tags = [KIND_LABELS[app.kind], ...app.platforms];
 
 const titleId = `app-dialog-title-${app.slug}`;
 ---

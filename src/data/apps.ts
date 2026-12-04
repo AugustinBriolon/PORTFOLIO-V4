@@ -6,7 +6,7 @@ export const APPS: App[] = [
     title: 'Plaid',
     slug: 'plaid',
     kind: 'app',
-    tags: ['Streaming', 'iOS', 'tvOS'],
+    platforms: ['iOS', 'tvOS'],
     description: 'Your streaming library on Apple TV and iPhone.',
     status: 'live',
     links: {
@@ -19,7 +19,7 @@ export const APPS: App[] = [
     title: 'Sharpit',
     slug: 'sharpit',
     kind: 'app',
-    tags: ['Running', 'Coaching', 'iOS'],
+    platforms: ['iOS', 'Web'],
     description:
       'An endurance coach that builds your week towards your race, re-reads it every morning and adjusts it with you, reasons included.',
     status: 'live',
@@ -33,7 +33,7 @@ export const APPS: App[] = [
     title: 'Cityfil',
     slug: 'cityfil',
     kind: 'app',
-    tags: ['Running', 'Maps', 'Strava', 'iOS'],
+    platforms: ['iOS', 'Web'],
     description:
       "Connect Strava and Cityfil shows how much of each city you've already run, then plans a route through the streets you haven't.",
     status: 'live',
@@ -47,7 +47,7 @@ export const APPS: App[] = [
     title: 'Yony',
     slug: 'yony',
     kind: 'saas',
-    tags: ['SEO', 'Content', 'Web'],
+    platforms: ['Web'],
     description:
       'Yony writes your articles, publishes them on your blog and measures what they bring back: clicks from Google and citations from AI assistants.',
     status: 'live',

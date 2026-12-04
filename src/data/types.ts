@@ -9,12 +9,14 @@ export type AppLinks = {
 
 export type AppKind = 'app' | 'saas';
 
+export type Platform = 'Web' | 'iOS' | 'tvOS';
+
 export type App = {
   title: string;
   slug: string;
   kind: AppKind;
-  /** Categories and platforms, shown as tags in the app's modal. */
-  tags: string[];
+  /** Where it runs. Shown as tags in the app's modal, after its kind. */
+  platforms: Platform[];
   /** A sentence or two shown in the app's modal. */
   description: string;
   status: AppStatus;
