@@ -7,11 +7,11 @@ const clocks = [
 ];
 ---
 
-<footer
-  class="text-default md:grid-cols-section reveal grid w-full gap-y-12"
-  style="--reveal-index: 4"
->
-  <div class="row-start-2 flex flex-col justify-end font-mono tabular-nums md:row-start-1">
+<footer class="text-default md:grid-cols-section grid w-full gap-y-12">
+  <div
+    class="reveal row-start-2 flex flex-col justify-end font-mono tabular-nums md:fixed md:bottom-5 md:left-5 md:z-10"
+    style="--reveal-index: 4"
+  >
     {clocks.map((clock) => (
       <div class="flex flex-nowrap items-baseline gap-x-2" data-clock={clock.zone}>
         <span class="font-medium">{clock.label}</span>
@@ -20,7 +20,7 @@ const clocks = [
       </div>
     ))}
   </div>
-  <div class="md:pl-x-default flex flex-col md:col-start-2">
+  <div class="md:pl-x-default reveal flex flex-col md:col-start-2" style="--reveal-index: 4">
     <h2 class="text-muted mb-[0.6em] font-medium">social</h2>
     <ul class="group/list flex w-fit flex-col">
       {SOCIAL.map((item) => (

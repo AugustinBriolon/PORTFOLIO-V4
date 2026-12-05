@@ -1,11 +1,14 @@
-<header class="md:grid-cols-header reveal grid w-full grid-cols-[1fr_30px] items-baseline">
-  <h1 class="text-default font-bold">Augustin Briolon</h1>
-  <p class="md:pl-x-default text-default font-medium max-md:row-start-2">
+<!-- From md up the name and the theme dot stay put while the middle column scrolls. -->
+<header class="md:grid-cols-header grid w-full grid-cols-[1fr_30px] items-baseline">
+  <h1 class="text-default reveal font-bold md:fixed md:top-5 md:left-5 md:z-10">
+    Augustin Briolon
+  </h1>
+  <p class="md:pl-x-default text-default reveal font-medium max-md:row-start-2 md:col-start-2">
     Software engineer, building in public
   </p>
   <button
     aria-label="Dark theme"
-    class="relative col-start-2 row-start-1 ml-auto md:col-start-3 size-4 cursor-pointer self-center rounded-full bg-black transition-[scale] duration-150 ease-out before:absolute before:-inset-3.5 motion-safe:active:scale-[0.96] dark:bg-white"
+    class="text-default reveal relative col-start-2 row-start-1 ml-auto size-4 md:fixed md:top-5 md:right-5 md:z-10 md:mt-[calc((1lh-1rem)/2)] cursor-pointer self-center rounded-full bg-black transition-[scale] duration-150 ease-out before:absolute before:-inset-3.5 motion-safe:active:scale-[0.96] dark:bg-white"
     data-theme-toggle
     type="button"
   ></button>
