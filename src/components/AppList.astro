@@ -28,7 +28,11 @@ const { items, title } = Astro.props;
             type="button"
           >
             <SideLabel>{KIND_LABELS[item.kind]}</SideLabel>
-            <span class="block font-semibold md:w-[23em] uppercase">{item.title}</span>
+            <span class="block font-semibold md:w-[23em] uppercase">
+              <span class="inline-block" data-app-title>
+                {item.title}
+              </span>
+            </span>
             {image && <Preview alt="" image={image} />}
           </button>
           <AppDialog app={item} image={image} />
@@ -47,18 +51,19 @@ const { items, title } = Astro.props;
 
   const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  const IMAGE_NAME = 'app-image';
+  const TITLE_NAME = 'app-title';
 
-  /** Gives an image the shared transition name (or takes it away): the two images that hold it
+  /** Gives a title the shared transition name (or takes it away): the two titles that hold it
    *  on either side of a view transition are morphed into one another. */
-  const share = (image: HTMLElement | null | undefined, shared: boolean) =>
-    image?.style.setProperty('view-transition-name', shared ? IMAGE_NAME : 'none');
+  const share = (title: HTMLElement, shared: boolean) =>
+    title.style.setProperty('view-transition-name', shared ? TITLE_NAME : 'none');
 
   for (const trigger of document.querySelectorAll<HTMLElement>('[data-app-open]')) {
     const dialog = document.querySelector<HTMLDialogElement>(
       `[data-app-dialog="${trigger.dataset.appOpen}"]`,
     )!;
-    const rowImage = trigger.querySelector<HTMLElement>('[data-preview]');
+    const rowTitle = trigger.querySelector<HTMLElement>('[data-app-title]')!;
+    const dialogTitle = dialog.querySelector<HTMLElement>('[data-app-title]')!;
     const dialogImage = dialog.querySelector<HTMLImageElement>('[data-app-image]');
 
     // Closed dialogs are not rendered, so their image is fetched on first intent instead.
@@ -66,36 +71,43 @@ const { items, title } = Astro.props;
     trigger.addEventListener('pointerenter', preload, { once: true });
     trigger.addEventListener('focus', preload, { once: true });
 
+    // The title travels between its row and the dialog, both ways. Unlike the hover preview it
+    // is always on screen, so it always has somewhere to come back to, on touch screens too.
     const open = async (event: MouseEvent) => {
       // A click with no pointer behind it came from the keyboard: answer it at once.
       if (event.detail === 0) return dialog.showModal();
       preload();
-      // A decoded image means the morph never lands on an empty box. Capped, so a slow
-      // network delays the dialog by a beat at most instead of making the click feel dead.
+      // The dialog should not arrive with an empty image box. Capped, so a slow network
+      // delays it by a beat at most instead of making the click feel dead.
       await Promise.race([dialogImage?.decode().catch(() => {}), wait(MAX_DECODE_WAIT_MS)]);
-      // The row's preview only exists on screen while the row is hovered.
-      share(rowImage, trigger.matches(':hover'));
+      share(rowTitle, true);
       runViewTransition(() => {
-        share(rowImage, false);
-        share(dialogImage, true);
+        share(rowTitle, false);
+        share(dialogTitle, true);
+        // The title has moved into the dialog: it is no longer in its row.
+        rowTitle.style.visibility = 'hidden';
         dialog.showModal();
       });
     };
 
-    // The image does not travel back: its place beside the row only exists on hover, so it
-    // leaves with the dialog instead.
     const close = () => {
-      // Un-named before the snapshot, so the image is part of the dialog that scales away.
-      share(dialogImage, false);
       root.toggleAttribute('data-dialog-closing', true);
-      runViewTransition(() => dialog.close()).then(() =>
-        root.removeAttribute('data-dialog-closing'),
-      );
+      runViewTransition(() => {
+        share(dialogTitle, false);
+        share(rowTitle, true);
+        rowTitle.style.visibility = '';
+        dialog.close();
+      }).then(() => {
+        share(rowTitle, false);
+        root.removeAttribute('data-dialog-closing');
+      });
     };
 
     trigger.addEventListener('click', open);
     dialog.querySelector('[data-app-close]')!.addEventListener('click', close);
     // Escape is left to the browser: a keyboard action closes at once, with no animation.
+    // Whatever closed the dialog, the title is back in its row.
+    dialog.addEventListener('close', () => (rowTitle.style.visibility = ''));
     // A click on the dialog element itself is a click on its backdrop.
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) close();
