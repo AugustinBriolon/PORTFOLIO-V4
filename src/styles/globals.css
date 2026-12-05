@@ -109,7 +109,7 @@ html:has(dialog[open]) {
 
 /* VIEW TRANSITIONS
    The page behind cross-fades (that is the backdrop arriving), the dialog scales in from 0.96,
-   and the row's title travels to become the dialog's title, and back on close. */
+   and the hovered preview travels to become the dialog image. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 250ms;
@@ -127,29 +127,16 @@ html:has(dialog[open]) {
 /* Starts moving at once, then settles: the click is answered on the first frame.
    Raised above the dialog's own layer, which is painted last and would otherwise cover it
    for the whole trip. */
-::view-transition-group(app-title) {
+::view-transition-group(app-image) {
   z-index: 1;
   animation-duration: 400ms;
   animation-timing-function: var(--ease-drawer);
-}
-
-/* Same words at the same size on both ends: move them, do not cross-fade two copies. */
-::view-transition-old(app-title) {
-  display: none;
-}
-
-::view-transition-new(app-title) {
-  animation: none;
 }
 
 /* Leaving is quicker than arriving: the visitor has already moved on. */
 [data-dialog-closing]::view-transition-old(root),
 [data-dialog-closing]::view-transition-new(root) {
   animation-duration: 150ms;
-}
-
-[data-dialog-closing]::view-transition-group(app-title) {
-  animation-duration: 250ms;
 }
 
 @keyframes dialog-in {
