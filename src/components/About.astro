@@ -1,20 +1,15 @@
 ---
+import BrandLink from './BrandLink.astro';
 import Container from './Container.astro';
 ---
 
 <Container revealIndex={1} title="about">
   <p class="max-w-[34em] leading-normal font-medium text-pretty">
     I’m a French software engineer. By day I work at{' '}
-    <a
-      class="underline decoration-dashed underline-offset-4"
-      href="https://www.fortuneo.fr/"
-      rel="noopener noreferrer"
-      target="_blank"
-    >
-      Fortuneo
-    </a>
-    , by night I build my own apps and share the journey on X, one post a day. Before that, I spent
-    years crafting creative websites where strong visual direction meets precise motion. They live
-    in the archive below.
+    <BrandLink href="https://www.fortuneo.fr/" icon="fortuneo" label="Fortuneo" />, by night I build
+    my own apps and share the journey on{' '}
+    <BrandLink href="https://x.com/AugustinBriolon" icon="x" label="X" />, one post a day. Before
+    that, I spent years crafting creative websites where strong visual direction meets precise
+    motion. They live in the archive below.
   </p>
 </Container>

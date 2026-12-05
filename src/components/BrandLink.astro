@@ -1,0 +1,109 @@
+---
+// An inline link whose brand icon, drawn like an iOS app icon, rises from behind the word on hover
+// and tucks back behind it on leave. The icon is decoration: the word is the link.
+const ICONS = {
+  fortuneo: {
+    background: '#fff',
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-21.4 -18.5 118 118" fill="#88c648"> <path d="M24.7,39.5c-0.3-0.4-1-0.3-1,0.2L16,80.2c-0.1,0.6,0.7,1,1,0.4l17.9-25.2c0.3-0.4,0.3-1,0-1.5L24.7,39.5z" /> <path d="M73.8,22.6H51.3c-0.4,0-0.6,0.3-0.6,0.7l1.7,9c0.1,0.4,0.5,0.6,0.8,0.4l20.8-9C74.6,23.5,74.4,22.6,73.8,22.6z" /> <path d="M47.9,23.1c-0.1-0.3-0.3-0.5-0.6-0.5H0.6c-0.6,0-0.8,0.9-0.2,1.1L24,34c0.6,0.3,1.1,0.7,1.5,1.2l32.2,45.4c0.4,0.5,1.2,0.2,1.1-0.5L47.9,23.1z" /> <path d="M26.8,16l20.9-6.7c1.4-0.5,1.4-0.9-0.1-1.1l-4.2-0.4l-4.9-7.6c-0.2-0.3-0.6-0.4-1-0.2l-8.9,5.8c-0.2,0.2-0.4,0.4-0.3,0.7l1.2,5.9l-3.1,2.5C25.2,16,25.4,16.4,26.8,16z" /> </svg>`,
+  },
+  x: {
+    background: '#000',
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 40 40" fill="#fff"> <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /> </svg>`,
+  },
+};
+
+interface Props {
+  href: string;
+  label: string;
+  icon: keyof typeof ICONS;
+}
+
+const { href, label, icon } = Astro.props;
+const { background, svg } = ICONS[icon];
+---
+
+<a
+  class="brand-link underline decoration-dashed underline-offset-4"
+  href={href}
+  rel="noopener noreferrer"
+  target="_blank"
+>
+  {label}
+  <span aria-hidden="true" class="app-icon" set:html={svg} style={`background: ${background}`} />
+</a>
+
+<style>
+  /* Its own stacking context: the icon can sit behind this word yet above the lines around it. */
+  .brand-link {
+    position: relative;
+    isolation: isolate;
+    white-space: nowrap;
+  }
+
+  .app-icon {
+    z-index: -1;
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    width: 2.2em;
+    height: 2.2em;
+    overflow: hidden;
+    transform-origin: 50% 100%;
+    /* Hidden: shrunk, centred on the word, behind it. */
+    translate: -50% 50%;
+    scale: 0.6;
+    border-radius: 22.5%;
+    box-shadow:
+      0 0.15em 0.6em oklch(0 0 0 / 0.18),
+      inset 0 0 0 1px oklch(0 0 0 / 0.1);
+    opacity: 0;
+    pointer-events: none;
+    /* Leaving is quick and plain. */
+    transition:
+      translate 180ms var(--ease-out),
+      scale 180ms var(--ease-out),
+      opacity 120ms var(--ease-out);
+  }
+
+  /* On the dark page a black icon would lose its edge: give it a faint light rim instead. */
+  :global(.dark) .app-icon {
+    box-shadow:
+      0 0.15em 0.6em oklch(0 0 0 / 0.4),
+      inset 0 0 0 1px oklch(1 0 0 / 0.14);
+  }
+
+  .app-icon :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .brand-link:hover .app-icon {
+      translate: -50% -0.75em;
+      scale: 1;
+      opacity: 1;
+      /* Arriving springs, with a small overshoot. Transitions retarget, so a quick leave reverses it. */
+      transition:
+        translate 500ms var(--ease-spring),
+        scale 500ms var(--ease-spring),
+        opacity 120ms var(--ease-out);
+    }
+  }
+
+  .brand-link:focus-visible .app-icon {
+    translate: -50% -0.75em;
+    scale: 1;
+    opacity: 1;
+  }
+
+  /* No travel: the icon fades in where it would have landed. */
+  @media (prefers-reduced-motion: reduce) {
+    .app-icon,
+    .brand-link:hover .app-icon {
+      translate: -50% -0.75em;
+      scale: 1;
+      transition: opacity 150ms ease;
+    }
+  }
+</style>
