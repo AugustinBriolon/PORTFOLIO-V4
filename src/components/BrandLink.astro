@@ -29,36 +29,50 @@ const { background, svg } = ICONS[icon];
   target="_blank"
 >
   {label}
-  <span aria-hidden="true" class="app-icon" set:html={svg} style={`background: ${background}`} />
+  <span aria-hidden="true" class="app-icon-clip">
+    <span class="app-icon" set:html={svg} style={`background: ${background}`} />
+  </span>
 </a>
 
 <style>
-  /* Its own stacking context: the icon can sit behind this word yet above the lines around it. */
+  /* Its own stacking context, so the shown icon sits above the lines around it. */
   .brand-link {
     position: relative;
     isolation: isolate;
     white-space: nowrap;
   }
 
-  .app-icon {
-    z-index: -1;
+  /* A fixed frame above the word, cut flush with the word's top edge. The icon rises into it
+     from below that edge, so it is hidden "behind the line" whatever the word's width: one letter
+     or eight, the reveal is the same. Overflow is allowed on the other sides for the shadow. */
+  .app-icon-clip {
     position: absolute;
-    bottom: 50%;
+    bottom: 100%;
     left: 50%;
+    width: 2.2em;
+    height: 2.5em;
+    translate: -50% 0;
+    clip-path: inset(-1em -1em 0 -1em);
+    pointer-events: none;
+  }
+
+  .app-icon {
+    position: absolute;
+    bottom: 0.3em;
+    left: 0;
     width: 2.2em;
     height: 2.2em;
     overflow: hidden;
     transform-origin: 50% 100%;
-    /* Hidden: slightly smaller and soft, centred on the word, behind it. */
-    translate: -50% 50%;
-    scale: 0.85;
+    /* Hidden: entirely below the edge, slightly smaller and soft. */
+    translate: 0 calc(100% + 0.3em);
+    scale: 0.9;
     border-radius: 22.5%;
     box-shadow:
       0 0.15em 0.6em oklch(0 0 0 / 0.18),
       inset 0 0 0 1px oklch(0 0 0 / 0.1);
     filter: blur(4px);
     opacity: 0;
-    pointer-events: none;
     /* Leaving: the same path back, a little quicker. */
     transition:
       translate 250ms var(--ease-drawer),
@@ -82,7 +96,7 @@ const { background, svg } = ICONS[icon];
 
   @media (hover: hover) and (pointer: fine) {
     .brand-link:hover .app-icon {
-      translate: -50% -0.75em;
+      translate: 0 0;
       scale: 1;
       filter: blur(0);
       opacity: 1;
@@ -97,7 +111,7 @@ const { background, svg } = ICONS[icon];
   }
 
   .brand-link:focus-visible .app-icon {
-    translate: -50% -0.75em;
+    translate: 0 0;
     scale: 1;
     filter: blur(0);
     opacity: 1;
@@ -107,7 +121,7 @@ const { background, svg } = ICONS[icon];
   @media (prefers-reduced-motion: reduce) {
     .app-icon,
     .brand-link:hover .app-icon {
-      translate: -50% -0.75em;
+      translate: 0 0;
       scale: 1;
       filter: none;
       transition: opacity 150ms ease;
