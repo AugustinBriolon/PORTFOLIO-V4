@@ -44,15 +44,15 @@ const { background, svg } = ICONS[icon];
 
   /* A fixed frame above the word, cut flush with the word's top edge. The icon rises into it
      from below that edge, so it is hidden "behind the line" whatever the word's width: one letter
-     or eight, the reveal is the same. Overflow is allowed on the other sides for the shadow. */
+     or eight, the reveal is the same. */
   .app-icon-clip {
     position: absolute;
     bottom: 100%;
     left: 50%;
     width: 2.2em;
     height: 2.5em;
+    overflow: hidden;
     translate: -50% 0;
-    clip-path: inset(-1em -1em 0 -1em);
     pointer-events: none;
   }
 
@@ -68,9 +68,8 @@ const { background, svg } = ICONS[icon];
     translate: 0 calc(100% + 0.3em);
     scale: 0.9;
     border-radius: 22.5%;
-    box-shadow:
-      0 0.15em 0.6em oklch(0 0 0 / 0.18),
-      inset 0 0 0 1px oklch(0 0 0 / 0.1);
+    /* A hairline rim only, no drop shadow: a shadow gets cut at the edge while the icon rises. */
+    box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.1);
     filter: blur(4px);
     opacity: 0;
     /* Leaving: the same path back, a little quicker. */
@@ -81,11 +80,9 @@ const { background, svg } = ICONS[icon];
       filter 200ms var(--ease-out);
   }
 
-  /* On the dark page a black icon would lose its edge: give it a faint light rim instead. */
+  /* On the dark page a black icon would lose its edge: give it a light rim instead. */
   :global(.dark) .app-icon {
-    box-shadow:
-      0 0.15em 0.6em oklch(0 0 0 / 0.4),
-      inset 0 0 0 1px oklch(1 0 0 / 0.14);
+    box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.14);
   }
 
   .app-icon :global(svg) {
