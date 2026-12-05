@@ -49,20 +49,22 @@ const { background, svg } = ICONS[icon];
     height: 2.2em;
     overflow: hidden;
     transform-origin: 50% 100%;
-    /* Hidden: shrunk, centred on the word, behind it. */
+    /* Hidden: slightly smaller and soft, centred on the word, behind it. */
     translate: -50% 50%;
-    scale: 0.6;
+    scale: 0.85;
     border-radius: 22.5%;
     box-shadow:
       0 0.15em 0.6em oklch(0 0 0 / 0.18),
       inset 0 0 0 1px oklch(0 0 0 / 0.1);
+    filter: blur(4px);
     opacity: 0;
     pointer-events: none;
-    /* Leaving is quick and plain. */
+    /* Leaving: the same path back, a little quicker. */
     transition:
-      translate 180ms var(--ease-out),
-      scale 180ms var(--ease-out),
-      opacity 120ms var(--ease-out);
+      translate 250ms var(--ease-drawer),
+      scale 250ms var(--ease-drawer),
+      opacity 200ms var(--ease-out),
+      filter 200ms var(--ease-out);
   }
 
   /* On the dark page a black icon would lose its edge: give it a faint light rim instead. */
@@ -82,18 +84,22 @@ const { background, svg } = ICONS[icon];
     .brand-link:hover .app-icon {
       translate: -50% -0.75em;
       scale: 1;
+      filter: blur(0);
       opacity: 1;
-      /* Arriving springs, with a small overshoot. Transitions retarget, so a quick leave reverses it. */
+      /* Arriving: no overshoot, and the fade spans the move so the icon never pops into view.
+         Transitions retarget, so a quick leave reverses it from wherever it is. */
       transition:
-        translate 500ms var(--ease-spring),
-        scale 500ms var(--ease-spring),
-        opacity 120ms var(--ease-out);
+        translate 400ms var(--ease-drawer),
+        scale 400ms var(--ease-drawer),
+        opacity 300ms var(--ease-out),
+        filter 300ms var(--ease-out);
     }
   }
 
   .brand-link:focus-visible .app-icon {
     translate: -50% -0.75em;
     scale: 1;
+    filter: blur(0);
     opacity: 1;
   }
 
@@ -103,6 +109,7 @@ const { background, svg } = ICONS[icon];
     .brand-link:hover .app-icon {
       translate: -50% -0.75em;
       scale: 1;
+      filter: none;
       transition: opacity 150ms ease;
     }
   }
