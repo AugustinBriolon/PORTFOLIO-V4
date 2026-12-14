@@ -24,20 +24,6 @@ export const ARCHIVE: ArchiveItem[] = [
     url: 'https://left-time.august1.dev/',
   },
   {
-    title: 'MetaTags for Frameworks',
-    slug: 'metatags-for-frameworks',
-    kind: 'playground',
-    publishedAt: '2024-04-01',
-    url: 'https://metatagframework.august1.dev/',
-  },
-  {
-    title: 'baudelAIre',
-    slug: 'baudelaire',
-    kind: 'playground',
-    publishedAt: '2024-01-01',
-    url: 'https://baudel-ai-re.vercel.app/',
-  },
-  {
     title: "Bureau d'Étude Legavre",
     slug: 'bel',
     kind: 'client',
