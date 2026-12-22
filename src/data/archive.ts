@@ -42,6 +42,6 @@ export const ARCHIVE: ArchiveItem[] = [
     slug: 'zlawyer',
     kind: 'client',
     publishedAt: '2022-12-01',
-    url: 'https://www.zlawyer.fr/logiciel-avocats/',
+    url: 'https://zlawyer.fr',
   },
 ];

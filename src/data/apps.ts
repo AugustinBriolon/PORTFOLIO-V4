@@ -10,6 +10,7 @@ export const APPS: App[] = [
     description: 'Your streaming library on Apple TV and iPhone.',
     status: 'live',
     links: {
+      landing: 'https://plaidtv.com',
       // Not a landing: the web portal where a profile is managed.
       webApp: 'https://plaid-tv.pages.dev',
       appStore: 'https://apps.apple.com/app/plaid/id6834354595',
