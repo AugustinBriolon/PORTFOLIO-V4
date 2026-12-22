@@ -12,7 +12,7 @@ export const APPS: App[] = [
     links: {
       landing: 'https://plaidtv.com',
       // Not a landing: the web portal where a profile is managed.
-      webApp: 'https://plaid-tv.pages.dev',
+      webApp: 'https://app.plaidtv.com',
       appStore: 'https://apps.apple.com/app/plaid/id6834354595',
     },
   },
