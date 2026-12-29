@@ -57,4 +57,16 @@ export const APPS: App[] = [
       webApp: 'https://app.yony.app',
     },
   },
+  {
+    title: 'Serpio',
+    slug: 'serpio',
+    kind: 'app',
+    platforms: ['iOS'],
+    description:
+      'Your Search Console reports on iPhone and iPad: what moved, why your clicks changed and what to do first.',
+    status: 'beta',
+    links: {
+      landing: 'https://serpio.august1.dev',
+    },
+  },
 ];
